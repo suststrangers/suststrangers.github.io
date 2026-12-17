@@ -1,0 +1,3914 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SUST Strangers — Anonymous Campus Chat</title>
+  <meta name="description" content="Anonymous, text-only, one-to-one random stranger chat for students in Bangla or English. No signup, temporary chats, deleted when you leave.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://www.google.com https://www.recaptcha.net https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.gstatic.com; connect-src 'self' https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://content-firebaseappcheck.googleapis.com https://firebaseappcheck.googleapis.com https://www.google.com https://www.recaptcha.net https://www.gstatic.com; frame-src 'self' https://www.google.com https://www.recaptcha.net https://hasnyne-4de7e.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Cpath d='M16 18c0-5 4-9 9-9h17c6 0 11 5 11 11 0 5-4 10-10 10H29c-2 0-3 1-3 3v3h14c6 0 11 5 11 11s-5 11-11 11H22c-6 0-11-5-11-11 0-5 4-10 10-10h14c2 0 3-1 3-3v-3H25c-5 0-9-4-9-9z' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0a1120;
+      --bg-mesh: radial-gradient(ellipse 80% 50% at 15% -10%, rgba(245, 158, 11, 0.14), transparent 60%),
+                 radial-gradient(ellipse 65% 45% at 90% 10%, rgba(56, 189, 248, 0.08), transparent 55%),
+                 linear-gradient(180deg, #0a1120 0%, #0d1629 100%);
+      --surface: #111c33;
+      --surface-2: #172542;
+      --surface-glass: rgba(17, 28, 51, 0.86);
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(245, 158, 11, 0.42);
+      --text: #f1f5f9;
+      --text-muted: #9eb0c9;
+      --text-soft: #7b8fa8;
+      --amber: #f59e0b;
+      --amber-strong: #fbbf24;
+      --amber-deep: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --navy-ink: #0a1120;
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.13);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244, 63, 94, 0.14);
+      --my-bubble: #f59e0b;
+      --my-bubble-text: #0b1220;
+      --peer-bubble: #1a2a48;
+      --peer-bubble-text: #eef3fa;
+      --shadow-sm: 0 4px 14px rgba(2, 6, 23, 0.28);
+      --shadow-md: 0 12px 34px rgba(2, 6, 23, 0.44);
+      --shadow-lg: 0 24px 60px rgba(2, 6, 23, 0.62);
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font: 'Noto Sans Bengali', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f3f6fb;
+      --bg-mesh: radial-gradient(ellipse 80% 50% at 15% -10%, rgba(245, 158, 11, 0.16), transparent 60%),
+                 radial-gradient(ellipse 65% 45% at 90% 10%, rgba(15, 33, 64, 0.08), transparent 55%),
+                 linear-gradient(180deg, #f7f9fc 0%, #edf2f9 100%);
+      --surface: #ffffff;
+      --surface-2: #edf2f9;
+      --surface-glass: rgba(255, 255, 255, 0.9);
+      --border: rgba(15, 23, 42, 0.12);
+      --border-strong: rgba(217, 119, 6, 0.48);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --amber: #d97706;
+      --amber-strong: #b45309;
+      --amber-deep: #92400e;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --navy-ink: #ffffff;
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
+      --danger: #e11d48;
+      --danger-soft: rgba(225, 29, 72, 0.1);
+      --my-bubble: #0f2140;
+      --my-bubble-text: #f8fafc;
+      --peer-bubble: #e6ecf5;
+      --peer-bubble-text: #0f172a;
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.1);
+      --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.18);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-width: 320px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+
+    a { color: var(--amber-strong); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2.5px solid var(--amber-strong); outline-offset: 2px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* Skip link */
+    .skip-link {
+      position: fixed; left: 12px; top: -60px; z-index: 200;
+      background: var(--amber); color: var(--navy-ink); font-weight: 700;
+      padding: 8px 14px; border-radius: var(--radius-sm); transition: top .15s;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Offline / status banner */
+    .net-banner {
+      background: var(--danger); color: #fff; text-align: center;
+      font-size: 0.86rem; font-weight: 600; padding: 7px 14px;
+      display: none; align-items: center; justify-content: center; gap: 8px;
+      position: sticky; top: 0; z-index: 120;
+    }
+    .net-banner.show { display: flex; }
+    .net-banner.info { background: var(--sky); color: #062135; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 80;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1080px; margin: 0 auto; padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--text); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .brand:hover { text-decoration: none; opacity: 0.92; }
+    .brand-logo { width: 34px; height: 34px; flex-shrink: 0; display: block; }
+    .brand-name span { color: var(--amber-strong); }
+    .header-controls {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+    }
+    .nav-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 10px; border-radius: var(--radius-pill);
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: 0.8rem; font-weight: 600;
+      transition: border-color .15s, background .15s, transform .1s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { border-color: var(--border-strong); background: var(--amber-soft); }
+    .nav-pill.active { background: var(--amber-soft); border-color: var(--border-strong); color: var(--amber-strong); }
+    .lang-btn { min-width: 58px; justify-content: center; }
+    .icon-btn {
+      width: 34px; height: 34px; padding: 0; justify-content: center;
+      border-radius: var(--radius-pill);
+    }
+    .badge-dot {
+      display: inline-block; min-width: 17px; height: 17px; padding: 0 5px;
+      border-radius: 999px; background: var(--amber); color: var(--navy-ink);
+      font-size: 0.7rem; font-weight: 800; line-height: 17px; text-align: center;
+    }
+    .admin-chip {
+      background: var(--sky-soft); color: var(--sky);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.75rem; font-weight: 700; padding: 4px 9px; border-radius: var(--radius-pill);
+    }
+
+    /* Main container */
+    main#app {
+      flex: 1 1 auto; width: 100%; max-width: 1080px;
+      margin: 0 auto; padding: 20px 16px 36px;
+      display: flex; flex-direction: column;
+    }
+    main#app.chat-route {
+      max-width: 920px; padding: 12px 12px 16px;
+    }
+
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-soft {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border-radius: var(--radius-pill); border: 1px solid transparent;
+      padding: 11px 20px; font-size: 0.94rem; font-weight: 700;
+      transition: transform .12s ease, background .15s ease, border-color .15s ease, opacity .15s;
+      min-height: 42px; text-decoration: none;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber-strong) 0%, var(--amber) 100%);
+      color: var(--navy-ink); box-shadow: 0 6px 20px rgba(245, 158, 11, 0.3);
+    }
+    html[data-theme="light"] .btn-primary { color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.06); text-decoration: none; }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) { border-color: var(--border-strong); background: var(--amber-soft); text-decoration: none; }
+    .btn-danger {
+      background: var(--danger-soft); color: var(--danger); border-color: rgba(244, 63, 94, 0.35);
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+    .btn-danger-solid { background: var(--danger); color: #fff; }
+    .btn-danger-solid:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-ghost {
+      background: transparent; color: var(--text-muted); border-color: transparent; padding: 8px 12px; min-height: 36px;
+    }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; min-height: 34px; }
+    .btn-lg { padding: 14px 28px; font-size: 1.05rem; min-height: 52px; }
+    .btn-block { width: 100%; }
+
+    /* Form controls */
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .input, .textarea, .select {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 11px 13px; font-size: 0.95rem;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none; border-color: var(--amber);
+      box-shadow: 0 0 0 3px var(--amber-soft);
+    }
+    .textarea { resize: vertical; min-height: 92px; }
+    .helper { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Landing page */
+    .hero {
+      padding: 36px 20px 28px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: var(--radius-pill);
+      background: var(--amber-soft); border: 1px solid var(--border-strong);
+      color: var(--amber-strong); font-size: 0.82rem; font-weight: 700;
+    }
+    .hero-title {
+      margin: 0; font-size: clamp(2rem, 6vw, 3.35rem);
+      line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; max-width: 16ch;
+    }
+    .hero-title .accent { color: var(--amber-strong); }
+    .hero-sub {
+      margin: 0; font-size: clamp(1rem, 2.5vw, 1.16rem);
+      color: var(--text-muted); max-width: 54ch;
+    }
+    .hero-cta-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 12px; margin-top: 4px;
+    }
+    .age-notice {
+      font-size: 0.84rem; color: var(--text-muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: var(--radius-pill);
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .age-badge {
+      background: var(--danger-soft); color: var(--danger);
+      font-weight: 800; font-size: 0.74rem; padding: 2px 7px; border-radius: 6px;
+    }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px; margin-top: 16px;
+    }
+    .trust-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; text-align: left;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .trust-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .trust-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--amber-soft); color: var(--amber-strong);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+      font-size: 1.2rem; font-weight: 800;
+    }
+    .trust-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; }
+    .trust-card p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+
+    .campus-preview {
+      margin-top: 22px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; display: grid; gap: 18px;
+      grid-template-columns: 1.1fr 0.9fr; align-items: center;
+    }
+    @media (max-width: 720px) {
+      .campus-preview { grid-template-columns: 1fr; }
+    }
+    .mock-chat {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .mock-bubble {
+      padding: 9px 13px; border-radius: 15px; font-size: 0.85rem; max-width: 82%;
+    }
+    .mock-bubble.peer { background: var(--peer-bubble); color: var(--peer-bubble-text); align-self: flex-start; border-bottom-left-radius: 5px; }
+    .mock-bubble.me { background: var(--my-bubble); color: var(--my-bubble-text); align-self: flex-end; border-bottom-right-radius: 5px; font-weight: 600; }
+
+    /* Chat Shell */
+    .chat-shell {
+      display: flex; flex-direction: column;
+      height: calc(100dvh - 86px); min-height: 460px; max-height: 820px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .chat-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 14px;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .chat-status { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .status-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--amber); flex-shrink: 0;
+      box-shadow: 0 0 0 4px var(--amber-soft);
+    }
+    .status-dot.searching { animation: pulseRing 1.4s infinite; }
+    .status-dot.offline { background: var(--danger); box-shadow: 0 0 0 4px var(--danger-soft); }
+    .status-dot.friend { background: var(--sky); box-shadow: 0 0 0 4px var(--sky-soft); }
+    .status-title { font-weight: 700; font-size: 0.94rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-sub { font-size: 0.76rem; color: var(--text-muted); }
+    .chat-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .chat-messages {
+      flex: 1 1 auto; overflow-y: auto; padding: 16px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      scroll-behavior: smooth;
+    }
+    .chat-empty-state {
+      flex: 1 1 auto; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      padding: 28px 18px; gap: 14px;
+    }
+    .radar-wrap {
+      position: relative; width: 92px; height: 92px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 4px;
+    }
+    .radar-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      border: 2px solid var(--amber); opacity: 0;
+      animation: radarExpand 2.2s infinite ease-out;
+    }
+    .radar-ring:nth-child(2) { animation-delay: 0.75s; }
+    .radar-ring:nth-child(3) { animation-delay: 1.5s; }
+    .radar-core {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--amber-soft); border: 1.5px solid var(--border-strong);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--amber-strong); font-weight: 800; font-size: 1.15rem;
+    }
+
+    .msg-row { display: flex; flex-direction: column; max-width: 82%; animation: msgIn .18s ease; }
+    .msg-row.me { align-self: flex-end; align-items: flex-end; }
+    .msg-row.peer { align-self: flex-start; align-items: flex-start; }
+    .msg-bubble {
+      padding: 10px 14px; border-radius: 17px;
+      font-size: 0.95rem; line-height: 1.48;
+      white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere;
+    }
+    .msg-row.me .msg-bubble {
+      background: var(--my-bubble); color: var(--my-bubble-text);
+      border-bottom-right-radius: 5px;
+    }
+    .msg-row.peer .msg-bubble {
+      background: var(--peer-bubble); color: var(--peer-bubble-text);
+      border-bottom-left-radius: 5px;
+    }
+    .msg-meta { font-size: 0.7rem; color: var(--text-soft); margin-top: 3px; padding: 0 4px; }
+    .sys-note {
+      align-self: center; max-width: 92%; text-align: center;
+      font-size: 0.8rem; color: var(--text-muted);
+      background: var(--surface-2); border: 1px solid var(--border);
+      padding: 6px 13px; border-radius: var(--radius-pill); margin: 4px 0;
+    }
+    .sys-note.friend-keep {
+      background: var(--sky-soft); border-color: rgba(56, 189, 248, 0.35); color: var(--sky); font-weight: 600;
+    }
+    .typing-bar {
+      min-height: 22px; padding: 2px 16px 6px;
+      font-size: 0.78rem; color: var(--amber-strong);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .typing-dots { display: inline-flex; gap: 3px; align-items: center; }
+    .typing-dots i {
+      display: block; width: 5px; height: 5px; border-radius: 50%;
+      background: var(--amber-strong); animation: bounceDot 1.2s infinite ease-in-out;
+    }
+    .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
+
+    .ended-banner {
+      background: var(--amber-soft); border-top: 1px solid var(--border-strong);
+      padding: 12px 14px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .ended-banner strong { color: var(--amber-strong); font-size: 0.92rem; }
+    .chat-composer {
+      border-top: 1px solid var(--border); background: var(--surface-2);
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .composer-row { display: flex; align-items: flex-end; gap: 8px; }
+    .composer-input {
+      flex: 1 1 auto; resize: none; min-height: 44px; max-height: 120px;
+      padding: 10px 13px; border-radius: 18px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 0.95rem; line-height: 1.4;
+    }
+    .composer-input:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px var(--amber-soft); }
+    .composer-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.74rem; color: var(--text-soft); padding: 0 4px;
+    }
+    .char-warn { color: var(--amber-strong); font-weight: 700; }
+    .char-limit { color: var(--danger); font-weight: 700; }
+
+    /* Sub-tabs inside chat header / toolbar */
+    .chat-substrip {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .chip-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* Prose pages */
+    .page-header { margin-bottom: 18px; }
+    .page-header h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; letter-spacing: -0.02em; }
+    .page-header p { margin: 0; color: var(--text-muted); }
+    .prose-grid { display: grid; gap: 14px; }
+    .prose h2 { margin: 18px 0 8px; font-size: 1.15rem; font-weight: 700; color: var(--amber-strong); scroll-margin-top: 84px; }
+    .prose h2:first-child { margin-top: 0; }
+    .prose p, .prose li { font-size: 0.94rem; color: var(--text-muted); }
+    .prose strong { color: var(--text); }
+    .prose ul, .prose ol { padding-left: 20px; margin: 6px 0 12px; }
+    .callout {
+      background: var(--amber-soft); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); padding: 14px 16px; margin: 12px 0;
+      font-size: 0.9rem; color: var(--text);
+    }
+    .callout.danger { background: var(--danger-soft); border-color: rgba(244, 63, 94, 0.4); }
+    .callout.info { background: var(--sky-soft); border-color: rgba(56, 189, 248, 0.35); }
+    .helpline-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+
+    /* Admin */
+    .stat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-val { font-size: 1.75rem; font-weight: 800; color: var(--amber-strong); margin-top: 4px; }
+    .report-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 14px;
+    }
+    .report-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .tag {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: var(--radius-pill); font-size: 0.74rem; font-weight: 700;
+      background: var(--amber-soft); color: var(--amber-strong); border: 1px solid var(--border-strong);
+    }
+    .tag.danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(244, 63, 94, 0.4); }
+    .tag.sky { background: var(--sky-soft); color: var(--sky); border-color: rgba(56, 189, 248, 0.35); }
+    .tag.muted { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+    .transcript-box {
+      max-height: 260px; overflow-y: auto; background: var(--bg);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px; display: flex; flex-direction: column; gap: 6px; margin: 10px 0;
+    }
+    .tr-line { font-size: 0.85rem; padding: 6px 9px; border-radius: 8px; background: var(--surface-2); word-break: break-word; white-space: pre-wrap; }
+    .tr-line.reported-user { border-left: 3px solid var(--danger); }
+    .tr-line.reporter-user { border-left: 3px solid var(--sky); }
+    .tr-meta { font-size: 0.72rem; color: var(--text-soft); margin-bottom: 2px; font-weight: 700; }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+
+    /* Lists (Friends / Saved) */
+    .list-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 13px; margin-bottom: 8px;
+    }
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.96rem; font-weight: 700; letter-spacing: 0.05em;
+      background: var(--bg); border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-sm); padding: 14px; text-align: center;
+      color: var(--amber-strong); word-break: break-word; user-select: all;
+    }
+
+    /* Quick Check grid */
+    .check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+    .check-tile {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 18px 12px; border-radius: var(--radius);
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      color: var(--text); font-weight: 700; font-size: 0.92rem;
+      transition: border-color .15s, background .15s, transform .1s;
+    }
+    .check-tile:hover { border-color: var(--amber); background: var(--amber-soft); transform: translateY(-1px); }
+    .check-tile svg { width: 32px; height: 32px; color: var(--amber-strong); }
+
+    /* Radio group for report */
+    .radio-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+    .radio-card {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 13px; border-radius: var(--radius-sm);
+      background: var(--surface-2); border: 1px solid var(--border);
+      cursor: pointer; font-weight: 600; font-size: 0.92rem;
+    }
+    .radio-card:has(input:checked) { border-color: var(--amber); background: var(--amber-soft); }
+    .radio-card input { accent-color: var(--amber); width: 17px; height: 17px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 150;
+      background: rgba(4, 9, 20, 0.76); backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; animation: fadeIn .16s ease;
+    }
+    .modal-panel {
+      width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px;
+      box-shadow: var(--shadow-lg); animation: modalPop .18s ease;
+    }
+    .modal-panel.wide { max-width: 620px; }
+    .modal-title { margin: 0 0 8px; font-size: 1.2rem; font-weight: 800; }
+    .modal-body { font-size: 0.94rem; color: var(--text-muted); }
+    .modal-actions {
+      display: flex; flex-wrap: wrap; justify-content: flex-end;
+      gap: 8px; margin-top: 18px;
+    }
+
+    /* Toasts */
+    .toast-region {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+      z-index: 180; display: flex; flex-direction: column; gap: 8px;
+      width: min(92vw, 400px); pointer-events: none;
+    }
+    .toast {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+      padding: 10px 14px; font-size: 0.88rem; font-weight: 600;
+      box-shadow: var(--shadow-md); text-align: center;
+      animation: msgIn .18s ease; pointer-events: auto;
+    }
+    .toast.error { border-color: var(--danger); background: #2c1220; color: #ffe4e6; }
+    html[data-theme="light"] .toast.error { background: #fff1f2; color: #9f1239; }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border); background: var(--surface-glass);
+      padding: 18px 16px; margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 0.82rem; color: var(--text-muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-links a { color: var(--text-muted); font-weight: 500; }
+    .footer-links a:hover { color: var(--amber-strong); }
+
+    /* Animations */
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 4px var(--amber-soft); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.04); }
+    }
+    @keyframes radarExpand {
+      0% { transform: scale(0.45); opacity: 0.85; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+    @keyframes bounceDot {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-4px); opacity: 1; }
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .brand-name { font-size: 0.94rem; }
+      .header-inner { padding: 8px 10px; }
+      .hide-xs { display: none; }
+      .card { padding: 18px; }
+      .chat-shell { height: calc(100dvh - 74px); border-radius: var(--radius); }
+      .msg-row { max-width: 90%; }
+      .chat-topbar { padding: 8px 10px; }
+      .modal-panel { padding: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#app" id="skipLink">Skip to content</a>
+
+  <div class="net-banner" id="netBanner" role="status" aria-live="polite"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#/" class="brand" id="brandLink" aria-label="SUST Strangers home">
+        <svg class="brand-logo" viewBox="0 0 64 64" width="34" height="34" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0d172c" stroke="rgba(245,158,11,0.45)" stroke-width="2"/>
+          <!-- Upper chat bubble forming top half of S -->
+          <path d="M19 14h24c4.4 0 8 3.6 8 8v4c0 4.4-3.6 8-8 8H28l-6 5v-5h-3c-4.4 0-8-3.6-8-8v-4c0-4.4 3.6-8 8-8z" fill="#fbbf24"/>
+          <!-- Lower chat bubble forming bottom half of S -->
+          <path d="M45 50H21c-4.4 0-8-3.6-8-8v-3c0-4.4 3.6-8 8-8h15l6-5v5h3c4.4 0 8 3.6 8 8v3c0 4.4-3.6 8-8 8z" fill="#0a1120" stroke="#f59e0b" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- Soft inner amber spark bars inside bubbles -->
+          <rect x="21" y="22" width="16" height="3.2" rx="1.6" fill="#0a1120" opacity="0.72"/>
+          <rect x="27" y="39" width="16" height="3.2" rx="1.6" fill="#fbbf24"/>
+        </svg>
+        <span class="brand-name">SUST <span>Strangers</span></span>
+      </a>
+
+      <nav class="header-controls" aria-label="Primary controls">
+        <span class="admin-chip" id="adminBadge" hidden>MOD</span>
+        <button type="button" class="nav-pill" id="friendsNavBtn" aria-label="Friends list">
+          <span id="friendsNavLabel">Friends</span>
+          <span class="badge-dot" id="pingBadge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-pill hide-xs" id="savedNavBtn" aria-label="Saved chats">Saved</button>
+        <button type="button" class="nav-pill lang-btn" id="langToggle" aria-label="Switch language">বাংলা</button>
+        <button type="button" class="nav-pill icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">☀</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div id="footerCopy">© SUST Strangers — Anonymous text chat for students (18+)</div>
+      <nav class="footer-links" id="footerLinks" aria-label="Footer navigation"></nav>
+    </div>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div class="toast-region" id="toastRoot" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module">
+    "use strict";
+
+    // =========================================================================
+    // 0. FRAME-BUSTING GUARD (defense-in-depth alongside X-Frame-Options header)
+    // =========================================================================
+    try {
+      if (window.top !== window.self) {
+        window.top.location = window.self.location;
+      }
+    } catch (_) {
+      document.documentElement.style.display = "none";
+    }
+
+    // =========================================================================
+    // 1. CONFIGURATION (NO Analytics, NO Cloud Functions, NO paid services)
+    // =========================================================================
+    // OWNER ACTION: Fill in your reCAPTCHA v3 site key from Firebase App Check.
+    // While empty, App Check is skipped with a console warning for local testing.
+    const RECAPTCHA_SITE_KEY = "";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9UJiKtzW3GoQ2Co-QBy83EjtfzPUGcpQ",
+      authDomain: "hasnyne-4de7e.firebaseapp.com",
+      projectId: "hasnyne-4de7e",
+      storageBucket: "hasnyne-4de7e.firebasestorage.app",
+      messagingSenderId: "730299333626",
+      appId: "1:730299333626:web:736c982a8f8cebdfa18243",
+      databaseURL: "https://hasnyne-4de7e-default-rtdb.asia-southeast1.firebasedatabase.app/" // owner must confirm in console; setup guide explains
+    };
+
+    // OWNER ACTION: Re-verify crisis helpline numbers & links before public launch.
+    // Kaan Pete Roi (Bangladesh emotional support helpline): +880 9612-119911 | https://kaanpeteroi.org
+    // Bangladesh national emergency number: 999
+    const CRISIS_NUMBERS = {
+      emergency: "999",
+      kaanPeteRoiDisplay: "+880 9612-119911",
+      kaanPeteRoiTel: "+8809612119911",
+      kaanPeteRoiUrl: "https://kaanpeteroi.org"
+    };
+
+    const APP_LIMITS = {
+      MAX_MSG_LEN: 1000,
+      MAX_FEEDBACK_LEN: 1000,
+      MAX_CONTACT_LEN: 100,
+      MSG_COOLDOWN_MS: 320,       // mirrors RTDB rule >= 300 ms
+      QUEUE_COOLDOWN_MS: 3200,    // mirrors RTDB rule >= 3000 ms
+      FEEDBACK_COOLDOWN_MS: 15000,
+      MAX_SAVED_PER_DAY: 5,
+      SAVED_TTL_MS: 24 * 60 * 60 * 1000,
+      ORPHAN_TTL_MS: 24 * 60 * 60 * 1000,
+      RAPID_MATCH_COUNT: 3,
+      RAPID_MATCH_WINDOW_MS: 60 * 1000,
+      CHAT_DAILY_COUNT_KEY: "sust_stats_day"
+    };
+
+    const REPORT_REASONS = [
+      "spam",       // Spam or scam
+      "bot",        // Bot or AI
+      "abuse",      // Abuse or harassment
+      "underage"    // Underage or unsafe
+    ];
+
+    const STORAGE_KEYS = {
+      lang: "sust_lang",
+      theme: "sust_theme",
+      ageAccepted: "sust_age_terms_v1",
+      savedChats: "sust_saved_chats_v1",
+      savedQuota: "sust_saved_quota_v1",
+      friendNicks: "sust_friend_nicks_v1",
+      localBlocks: "sust_blocks_cache_v1",
+      recoveryMeta: "sust_recovery_meta_v1" // holds ONLY {publicId} — never raw code by default
+    };
+
+    // =========================================================================
+    // 2. FIREBASE MODULAR SDK (10.14.1 official CDN only)
+    // =========================================================================
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      get,
+      set,
+      update,
+      remove,
+      push,
+      onValue,
+      onChildAdded,
+      onChildChanged,
+      onChildRemoved,
+      onDisconnect,
+      serverTimestamp,
+      runTransaction,
+      query,
+      orderByChild,
+      orderByKey,
+      limitToFirst,
+      limitToLast,
+      endAt,
+      startAt
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+    import {
+      initializeAppCheck,
+      ReCaptchaV3Provider
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-check.js";
+
+    // =========================================================================
+    // 3. STRICT DOM HELPERS (textContent / createTextNode ONLY — zero innerHTML)
+    // =========================================================================
+    function el(tag, attrs = null, children = []) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === null || v === undefined || v === false) continue;
+          if (k === "class") node.className = v;
+          else if (k === "text") node.textContent = String(v);
+          else if (k === "dataset") {
+            for (const [dk, dv] of Object.entries(v)) node.dataset[dk] = String(dv);
+          } else if (k.startsWith("on") && typeof v === "function") {
+            node.addEventListener(k.slice(2).toLowerCase(), v);
+          } else if (k === "href") {
+            const safe = safeHref(String(v));
+            node.setAttribute("href", safe);
+          } else if (v === true) {
+            node.setAttribute(k, "");
+          } else {
+            node.setAttribute(k, String(v));
+          }
+        }
+      }
+      const list = Array.isArray(children) ? children : [children];
+      for (const child of list) {
+        if (child === null || child === undefined || child === false) continue;
+        if (typeof child === "string" || typeof child === "number") {
+          node.appendChild(document.createTextNode(String(child)));
+        } else {
+          node.appendChild(child);
+        }
+      }
+      return node;
+    }
+
+    function clearEl(node) {
+      while (node && node.firstChild) node.removeChild(node.firstChild);
+    }
+
+    function safeHref(raw) {
+      if (raw.startsWith("#/") || raw.startsWith("#")) return raw;
+      try {
+        const u = new URL(raw, window.location.href);
+        if (u.protocol === "https:" || u.protocol === "tel:") return u.href;
+      } catch (_) {}
+      return "#/";
+    }
+
+    function svgEl(viewBox, paths, extraClass = "") {
+      const ns = "http://www.w3.org/2000/svg";
+      const s = document.createElementNS(ns, "svg");
+      s.setAttribute("viewBox", viewBox);
+      s.setAttribute("fill", "none");
+      s.setAttribute("stroke", "currentColor");
+      s.setAttribute("stroke-width", "2");
+      s.setAttribute("stroke-linecap", "round");
+      s.setAttribute("stroke-linejoin", "round");
+      s.setAttribute("aria-hidden", "true");
+      if (extraClass) s.setAttribute("class", extraClass);
+      for (const spec of paths) {
+        const p = document.createElementNS(ns, spec.tag || "path");
+        for (const [k, v] of Object.entries(spec)) {
+          if (k !== "tag") p.setAttribute(k, String(v));
+        }
+        s.appendChild(p);
+      }
+      return s;
+    }
+
+    // =========================================================================
+    // 4. I18N DICTIONARY (English + Bangla — friendly original campus tone)
+    // =========================================================================
+    const I18N = {
+      en: {
+        skip: "Skip to content",
+        friends: "Friends",
+        saved: "Saved",
+        langSwitch: "বাংলা",
+        themeLabel: "Toggle dark or light mode",
+        footerCopy: "© SUST Strangers — Anonymous text chat for students (18+)",
+        navHelp: "Help",
+        navFeedback: "Feedback",
+        navUpdates: "Updates",
+        navTerms: "Terms",
+        navPrivacy: "Privacy",
+        navAdmin: "Admin",
+        offlineBanner: "You are offline. Reconnecting to SUST Strangers...",
+        reconnectedBanner: "Back online.",
+        heroEyebrow: "Campus late-night conversations, zero pressure",
+        heroTitleA: "Talk freely with a ",
+        heroTitleB: "random student",
+        heroSub: "SUST Strangers pairs you one-to-one in Bangla or English. No profile, no photos, no chat history left behind when you close the door.",
+        startChatting: "Start chatting",
+        readRules: "Read campus rules",
+        ageBadge: "18+",
+        ageNotice: "Adults only (18+). Text-only, anonymous, respectful campus chat.",
+        trust1Title: "No signup needed",
+        trust1Body: "Land here and match instantly with a random anonymous ID. No email, phone number, or student ID asked.",
+        trust2Title: "Chats are temporary",
+        trust2Body: "Conversations live only in the moment. No public feed, no likes, no follower counts, no algorithms.",
+        trust3Title: "Deleted when you leave",
+        trust3Body: "Once both sides leave, the chat is erased from our database. It is kept only if someone files a report for moderator review.",
+        previewTitle: "A quiet corner beyond the noise",
+        previewDesc: "Looking for someone to vent about lab deadlines, swap book picks, practice English, or just say hi in Bangla? Match in seconds and leave anytime.",
+        mock1: "Hey! Stuck on calculus notes or taking a tea break?",
+        mock2: "Tea break definitely. Exam week is wild!",
+        mock3: "Same here. What department vibe are you from?",
+        ageModalTitle: "Before your first chat",
+        ageModalLead: "SUST Strangers is a respectful space for adults. Please confirm both items to continue:",
+        ageCheck1: "I confirm that I am 18 years old or older.",
+        ageCheck2: "I agree to the Terms of Use, campus rules, and Privacy Policy.",
+        confirmContinue: "Confirm & continue",
+        cancel: "Cancel",
+        close: "Close",
+        ok: "OK",
+        back: "Back",
+        quickCheckTitle: "Quick check",
+        quickCheckSub: "Tap the {item} to prove you are a real human before matching.",
+        quickCheckWrong: "Not that one — try again!",
+        qcCoffee: "Tea cup",
+        qcBook: "Notebook",
+        qcChat: "Chat bubble",
+        qcStar: "Amber star",
+        statusIdle: "Ready to match",
+        statusIdleSub: "Anonymous & text-only",
+        statusSearching: "Finding a stranger...",
+        statusSearchingSub: "Stay on this tab — we will connect you as soon as someone joins",
+        statusConnected: "Stranger",
+        statusConnectedFriend: "Friend",
+        statusConnectedSub: "Connected · links stay plain text",
+        statusEnded: "Chat ended",
+        statusEndedSub: "No new messages can be sent",
+        statusFriendEnded: "Friend chat ended",
+        searchingHint: "Matching you with another student on SUST Strangers...",
+        cancelSearch: "Cancel",
+        startFind: "Find a stranger",
+        strangerLeftTitle: "The stranger has left the chat.",
+        youLeftTitle: "You left the chat.",
+        reportSubmittedTitle: "Report sent. Chat frozen for moderator review.",
+        findNew: "Find someone new",
+        msgPlaceholder: "Type a message in Bangla or English... (Enter to send)",
+        send: "Send",
+        typing: "Typing",
+        leave: "Leave",
+        block: "Block",
+        report: "Report",
+        keepFriend: "Keep as friend",
+        keptSent: "Friend request sent — waiting for them",
+        keptMutual: "You are now friends! Say hello anytime from Friends.",
+        saveChat: "Save",
+        leaveConfirmTitle: "Leave this chat?",
+        leaveConfirmBody: "Ending this chat removes your session. Once both people leave, the messages are deleted unless reported.",
+        blockConfirmTitle: "Block this stranger?",
+        blockConfirmBody: "This will end the chat and make sure you are never matched with this person again.",
+        blockConfirmBtn: "Block & leave",
+        reportTitle: "Report & find next",
+        reportSub: "Pick the main reason. This chat will be frozen (not deleted) so our human moderators can read the exact transcript.",
+        reasonSpam: "Spam or scam",
+        reasonBot: "Bot or AI",
+        reasonAbuse: "Abuse or harassment",
+        reasonUnderage: "Underage or unsafe",
+        reportSubmit: "Report & next",
+        reportDoneToast: "Report received. Finding someone new...",
+        reportErrToast: "Could not submit report. Please check your connection.",
+        msgTooLong: "Messages cannot exceed 1000 characters.",
+        msgRateLimit: "Slow down a bit — wait a moment before sending again.",
+        queueCooldown: "Please wait a couple of seconds before matching again.",
+        bannedTitle: "Access suspended",
+        bannedSub: "Your anonymous session has been suspended by a moderator.",
+        banReasonLabel: "Reason:",
+        banUntilLabel: "Suspension ends:",
+        banPermanent: "Permanent suspension",
+        banDefaultReason: "Violation of community safety rules.",
+        warnTitle: "Moderator warning",
+        warnSub: "A moderator sent this notice regarding a recent chat:",
+        warnAck: "I understand",
+        warnAckDone: "Warning acknowledged.",
+        crisisTitle: "You are not alone — support is here",
+        crisisLead: "It looks like you might be going through a really tough moment. Please pause and reach out to someone who can listen right now.",
+        crisisNote: "This check ran privately on your device only. Nothing was flagged or sent to anyone.",
+        crisisCall999: "Call 999 (Bangladesh Emergency)",
+        crisisCallKpr: "Call Kaan Pete Roi: +880 9612-119911",
+        crisisVisitKpr: "Visit kaanpeteroi.org",
+        crisisTrust: "You can also message or call a close friend, family member, or campus counselor you trust.",
+        crisisEnd: "End chat",
+        crisisKeep: "I'm OK, keep chatting",
+        friendsTitle: "Friends & Recovery Code",
+        friendsEmpty: "No saved friends yet. During a chat, both people can tap \"Keep as friend\" to connect again later.",
+        friendsHint: "Nicknames are stored ONLY in your browser (localStorage).",
+        chatNow: "Chat now",
+        pingSent: "Ping sent! Waiting for your friend to respond.",
+        pingAlready: "Ping sent recently.",
+        nicknamePlaceholder: "Local nickname",
+        saveNick: "Save",
+        removeFriend: "Remove",
+        pingModalTitle: "Friend wants to chat",
+        pingModalBody: "{name} sent you a chat request.",
+        pingNotNow: "Not now",
+        pingSwitch: "Switch to friend",
+        codeSectionTitle: "Backup / Recovery Code",
+        codeSectionBody: "Anonymous IDs live in your browser. Save a 128-bit recovery code to keep your friends list if you switch browsers or clear data.",
+        showMyCode: "Show my code",
+        haveACode: "I have a code",
+        codeWarning: "Keep this code secret! Anyone with this code can restore your friend identity. It is never stored in URLs.",
+        copyCode: "Copy code",
+        copiedToast: "Copied to clipboard.",
+        restoreTitle: "Restore with recovery code",
+        restorePlaceholder: "XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX",
+        restoreBtn: "Restore friend ID",
+        restoreOk: "Recovery code verified! Your friend identity is linked to this browser.",
+        restoreFail: "Invalid or mismatched recovery code.",
+        codeAlreadyLinked: "This browser is linked to your friend profile.",
+        savedTitle: "Saved Chats (Browser Only)",
+        savedIntroBtn: "How saved chats work",
+        savedInfoTitle: "How local saved chats work",
+        savedInfoBody: "Saved chats are stored ONLY in your browser's localStorage — never uploaded to Firebase. You can save up to 5 chats per day. Every saved chat is automatically deleted after 24 hours the next time you open SUST Strangers.",
+        savedEmpty: "No saved chats right now. Tap \"Save\" inside a chat to keep a temporary local copy for up to 24 hours.",
+        savedQuota: "Saved today: {n} / 5",
+        savedLimitReached: "Daily limit reached (5 saved chats per day).",
+        savedSuccess: "Chat saved in your browser for 24 hours.",
+        savedNoMsgs: "No messages to save yet.",
+        deleteAll: "Delete all",
+        deleteOne: "Delete",
+        expiresIn: "Auto-deletes in ~{h}h",
+        copyText: "Copy transcript",
+        helpTitle: "Help & Safety Guide",
+        feedbackTitle: "Send Feedback",
+        updatesTitle: "Updates & Changelog",
+        termsTitle: "Terms of Use",
+        privacyTitle: "Privacy Policy",
+        adminTitle: "Moderator Dashboard",
+        fbMsgLabel: "Your feedback or bug report",
+        fbMsgPlaceholder: "Share an idea, report a bug, or tell us how campus chat feels (max 1000 chars)...",
+        fbContactLabel: "Optional contact (email or handle — never shown publicly)",
+        fbSubmit: "Send feedback",
+        fbSuccess: "Thank you! Your feedback reached the moderators.",
+        fbCooldown: "Please wait a few seconds before sending more feedback.",
+        errPermission: "Action blocked by security rules. Make sure you are not banned and wait a moment.",
+        errOffline: "Network issue — please check your internet connection.",
+        errGeneric: "Something went wrong. Please try again.",
+        errPartnerVanished: "Your partner disconnected before the chat started. Searching again...",
+        errNoConfig: "Realtime Database connection error. Owner must verify databaseURL & rules.",
+        adminLoginSub: "Only accounts listed in admins/ can access moderation tools.",
+        adminEmail: "Admin email",
+        adminPass: "Password",
+        adminSignIn: "Sign in as Moderator",
+        adminSignOut: "Sign out",
+        adminDenied: "This account is not listed as an admin in Realtime Database.",
+        adminOnline: "Online now",
+        adminChatsToday: "Chats today",
+        adminOpenReports: "Open reports",
+        adminFeedbackCount: "Feedback items",
+        adminDismiss: "Dismiss",
+        adminWarn: "Warn user",
+        adminBan1: "Ban 1 day",
+        adminBan7: "Ban 7 days",
+        adminBanPerm: "Permanent ban",
+        adminDeleteChat: "Delete reported chat",
+        adminNoReports: "No open reports right now. Nice and quiet!",
+        adminNoFeedback: "No feedback messages yet.",
+        adminWarnPrompt: "Enter warning message shown to the user:",
+        adminBanReasonPrompt: "Enter short ban reason shown to the user:",
+        adminActionDone: "Moderation action saved.",
+        adminRefresh: "Refresh",
+        adminFrozenEmpty: "No messages found or chat was already deleted.",
+        blockedUserSkip: "Skipped a blocked user. Still searching...",
+        friendChatFail: "Could not open friend chat yet. Ask your friend to open SUST Strangers too."
+      },
+      bn: {
+        skip: "মূল অংশে যান",
+        friends: "বন্ধুরা",
+        saved: "সংরক্ষিত",
+        langSwitch: "EN",
+        themeLabel: "ডার্ক বা লাইট থিম বদলান",
+        footerCopy: "© SUST Strangers — শিক্ষার্থীদের জন্য পরিচয়হীন টেক্সট চ্যাট (১৮+)",
+        navHelp: "সহায়তা",
+        navFeedback: "মতামত",
+        navUpdates: "আপডেট",
+        navTerms: "শর্তাবলি",
+        navPrivacy: "গোপনীয়তা",
+        navAdmin: "অ্যাডমিন",
+        offlineBanner: "আপনি অফলাইনে আছেন। পুনরায় সংযোগ করা হচ্ছে...",
+        reconnectedBanner: "আবার অনলাইনে ফিরেছেন।",
+        heroEyebrow: "ক্যাম্পাসের আড্ডা, কোনো বাড়তি চাপ ছাড়াই",
+        heroTitleA: "কথা বলুন যেকোনো ",
+        heroTitleB: "অপরিচিত শিক্ষার্থীর",
+        heroSub: "SUST Strangers আপনাকে বাংলা বা ইংরেজিতে এক-থেকে-এক চ্যাটে যুক্ত করে। কোনো প্রোফাইল নেই, ছবি নেই, চ্যাট শেষ হলে কোনো ইতিহাসও জমা থাকে না।",
+        startChatting: "চ্যাট শুরু করুন",
+        readRules: "নিয়মাবলি পড়ুন",
+        ageBadge: "১৮+",
+        ageNotice: "শুধুমাত্র প্রাপ্তবয়স্কদের (১৮+) জন্য। সম্পূর্ণ টেক্সট-নির্ভর ও সম্মানজনক আড্ডা।",
+        trust1Title: "সাইন-আপ লাগবে না",
+        trust1Body: "ইমেইল, ফোন নম্বর বা আইডি ছাড়াই একটি পরিচয়হীন আইডিতে সাথে সাথে যুক্ত হন।",
+        trust2Title: "চ্যাট সাময়িক",
+        trust2Body: "কথাগুলো শুধু ওই মুহূর্তেই থাকে। কোনো পাবলিক ফিড, লাইক বা অ্যালগরিদম নেই।",
+        trust3Title: "বের হলেই মুছে যায়",
+        trust3Body: "উভয় পক্ষ বেরিয়ে গেলে চ্যাট আমাদের ডেটাবেস থেকে মুছে যায়। শুধু রিপোর্ট করা হলে মডারেশনের জন্য রাখা হয়।",
+        previewTitle: "ব্যস্ততার বাইরে একটু নিরিবিলি আড্ডা",
+        previewDesc: "ল্যাবের চাপ কমাতে চান, বইয়ের সাজেশন খুঁজছেন, ইংরেজি অনুশীলন করবেন, নাকি শুধু বাংলায় দুটো কথা বলতে চান? কয়েক সেকেন্ডেই যুক্ত হন।",
+        mock1: "হাই! ক্যালকুলাস পড়ছো নাকি চায়ের ব্রেক চলছে?",
+        mock2: "একদম চায়ের ব্রেক! পরীক্ষার সপ্তাহ তো যাচ্ছেতাই অবস্থা।",
+        mock3: "একই অবস্থা। কোন ডিপার্টমেন্টের ভাইব চলছে?",
+        ageModalTitle: "প্রথম চ্যাটের আগে",
+        ageModalLead: "SUST Strangers একটি নিরাপদ ও সম্মানজনক প্ল্যাটফর্ম। শুরু করার আগে দুটো বিষয় নিশ্চিত করুন:",
+        ageCheck1: "আমি নিশ্চিত করছি যে আমার বয়স ১৮ বছর বা তার বেশি।",
+        ageCheck2: "আমি ব্যবহারের শর্তাবলি, নিয়মাবলি ও গোপনীয়তা নীতিতে সম্মত।",
+        confirmContinue: "নিশ্চিত করে এগিয়ে যান",
+        cancel: "বাতিল",
+        close: "বন্ধ করুন",
+        ok: "ঠিক আছে",
+        back: "ফিরে যান",
+        quickCheckTitle: "দ্রুত যাচাই",
+        quickCheckSub: "ম্যাচ করার আগে {item} বেছে নিন।",
+        quickCheckWrong: "ওটা নয় — আবার চেষ্টা করুন!",
+        qcCoffee: "চায়ের কাপ",
+        qcBook: "নোটবুক",
+        qcChat: "চ্যাট বাবল",
+        qcStar: "তারা",
+        statusIdle: "ম্যাচের জন্য প্রস্তুত",
+        statusIdleSub: "পরিচয়হীন ও শুধুই টেক্সট",
+        statusSearching: "সঙ্গী খোঁজা হচ্ছে...",
+        statusSearchingSub: "এই পেজেই থাকুন — কেউ এলেই যুক্ত করা হবে",
+        statusConnected: "অপরিচিত",
+        statusConnectedFriend: "বন্ধু",
+        statusConnectedSub: "যুক্ত · লিংকগুলো শুধু সাধারণ টেক্সট হিসেবে দেখাবে",
+        statusEnded: "চ্যাট শেষ হয়েছে",
+        statusEndedSub: "আর নতুন মেসেজ পাঠানো যাবে না",
+        statusFriendEnded: "বন্ধুর চ্যাট শেষ হয়েছে",
+        searchingHint: "SUST Strangers-এ আরেকজন শিক্ষার্থীর সাথে মেলানো হচ্ছে...",
+        cancelSearch: "বাতিল",
+        startFind: "নতুন সঙ্গী খুঁজুন",
+        strangerLeftTitle: "অপর পক্ষ চ্যাট ছেড়ে চলে গেছেন।",
+        youLeftTitle: "আপনি চ্যাট ছেড়ে বেরিয়েছেন।",
+        reportSubmittedTitle: "রিপোর্ট পাঠানো হয়েছে। মডারেশনের জন্য চ্যাটটি স্থগিত রাখা হলো।",
+        findNew: "নতুন কাউকে খুঁজুন",
+        msgPlaceholder: "বাংলা বা ইংরেজিতে মেসেজ লিখুন... (পাঠাতে Enter)",
+        send: "পাঠান",
+        typing: "লিখছেন",
+        leave: "বের হন",
+        block: "ব্লক",
+        report: "রিপোর্ট",
+        keepFriend: "বন্ধু হিসেবে রাখুন",
+        keptSent: "বন্ধুত্বের অনুরোধ পাঠানো হয়েছে — অপর পক্ষের অপেক্ষায়",
+        keptMutual: "আপনারা এখন বন্ধু! বন্ধুরা তালিকা থেকে যেকোনো সময় কথা বলতে পারবেন।",
+        saveChat: "সেভ",
+        leaveConfirmTitle: "চ্যাট ছেড়ে দেবেন?",
+        leaveConfirmBody: "চ্যাট শেষ করলে আপনার সেশন বন্ধ হবে। দুজনেই বের হলে (রিপোর্ট না করা থাকলে) মেসেজগুলো মুছে ফেলা হবে।",
+        blockConfirmTitle: "এই ব্যক্তিকে ব্লক করবেন?",
+        blockConfirmBody: "চ্যাটটি বন্ধ হয়ে যাবে এবং এই ব্যক্তির সাথে ভবিষ্যতে আর কখনো ম্যাচ হবে না।",
+        blockConfirmBtn: "ব্লক ও বের হন",
+        reportTitle: "রিপোর্ট করে পরবর্তীতে যান",
+        reportSub: "মূল কারণটি নির্বাচন করুন। মডারেটরদের সঠিক বার্তা দেখানোর জন্য চ্যাটটি স্থগিত (সংরক্ষিত) রাখা হবে।",
+        reasonSpam: "স্প্যাম বা প্রতারণা",
+        reasonBot: "বট বা এআই",
+        reasonAbuse: "গালিগালাজ বা হয়রানি",
+        reasonUnderage: "অপ্রাপ্তবয়স্ক বা অনিরাপদ",
+        reportSubmit: "রিপোর্ট ও নতুন চ্যাট",
+        reportDoneToast: "রিপোর্ট জমা হয়েছে। নতুন সঙ্গী খোঁজা হচ্ছে...",
+        reportErrToast: "রিপোর্ট পাঠানো যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।",
+        msgTooLong: "একটি মেসেজ ১০০০ অক্ষরের বেশি হতে পারবে না।",
+        msgRateLimit: "একটু ধীরে লিখুন — আবার পাঠানোর আগে এক মুহূর্ত অপেক্ষা করুন।",
+        queueCooldown: "আবার ম্যাচ করার আগে কয়েক সেকেন্ড অপেক্ষা করুন।",
+        bannedTitle: "প্রবেশ সাময়িকভাবে বন্ধ",
+        bannedSub: "একজন মডারেটর আপনার পরিচয়হীন সেশনটি স্থগিত করেছেন।",
+        banReasonLabel: "কারণ:",
+        banUntilLabel: "নিষেধাজ্ঞা শেষ হবে:",
+        banPermanent: "স্থায়ী নিষেধাজ্ঞা",
+        banDefaultReason: "কমিউনিটি নিরাপত্তা নিয়ম লঙ্ঘন।",
+        warnTitle: "মডারেটরের সতর্কবার্তা",
+        warnSub: "সাম্প্রতিক একটি চ্যাট নিয়ে মডারেটর এই বার্তাটি পাঠিয়েছেন:",
+        warnAck: "আমি বুঝেছি",
+        warnAckDone: "সতর্কবার্তা গ্রহণ করা হয়েছে।",
+        crisisTitle: "আপনি একা নন — সাহায্য আছে",
+        crisisLead: "মনে হচ্ছে আপনি খুব কঠিন সময়ের মধ্য দিয়ে যাচ্ছেন। অনুগ্রহ করে একটু থামুন এবং এমন কারো সাথে কথা বলুন যিনি এখন আপনাকে সাহায্য করতে পারেন।",
+        crisisNote: "এই যাচাইটি শুধু আপনার ডিভাইসেই হয়েছে। কোনো তথ্য কোথাও পাঠানো হয়নি।",
+        crisisCall999: "৯৯৯-এ কল করুন (বাংলাদেশ জরুরি সেবা)",
+        crisisCallKpr: "কান পেতে রই-এ কল করুন: +880 9612-119911",
+        crisisVisitKpr: "kaanpeteroi.org ভিজিট করুন",
+        crisisTrust: "আপনার বিশ্বস্ত কোনো বন্ধু, পরিবারের সদস্য বা ক্যাম্পাসের কাউন্সেলরের সাথেও কথা বলতে পারেন।",
+        crisisEnd: "চ্যাট শেষ করুন",
+        crisisKeep: "আমি ঠিক আছি, চ্যাট চালিয়ে যাব",
+        friendsTitle: "বন্ধুরা ও রিকভারি কোড",
+        friendsEmpty: "এখনো কোনো বন্ধু যুক্ত হয়নি। চ্যাট চলাকালীন দুজনেই \"বন্ধু হিসেবে রাখুন\" চাপলে পরে আবার কথা বলা যাবে।",
+        friendsHint: "ডাকনামগুলো শুধু আপনার ব্রাউজারেই (localStorage) সংরক্ষিত থাকে।",
+        chatNow: "এখনই চ্যাট করুন",
+        pingSent: "বার্তা পাঠানো হয়েছে! বন্ধুর উত্তরের অপেক্ষায়।",
+        pingAlready: "সম্প্রতি বার্তা পাঠানো হয়েছে।",
+        nicknamePlaceholder: "স্থানীয় ডাকনাম",
+        saveNick: "সেভ",
+        removeFriend: "সরান",
+        pingModalTitle: "বন্ধু কথা বলতে চাইছেন",
+        pingModalBody: "{name} আপনাকে চ্যাট করার অনুরোধ পাঠিয়েছেন।",
+        pingNotNow: "এখন নয়",
+        pingSwitch: "বন্ধুর সাথে কথা বলুন",
+        codeSectionTitle: "ব্যাকআপ / রিকভারি কোড",
+        codeSectionBody: "পরিচয়হীন আইডি আপনার ব্রাউজারে থাকে। ব্রাউজার বদলালে বা ডেটা মুছলে বন্ধুদের তালিকা ফিরে পেতে এই ১২৮-বিট কোডটি সংরক্ষণ করুন।",
+        showMyCode: "আমার কোড দেখান",
+        haveACode: "আমার কাছে কোড আছে",
+        codeWarning: "কোডটি গোপন রাখুন! এই কোড যার কাছে থাকবে সে আপনার বন্ধুর পরিচয় পুনরুদ্ধার করতে পারবে। এটি কখনো URL-এ রাখা হয় না।",
+        copyCode: "কোড কপি করুন",
+        copiedToast: "ক্লিপবোর্ডে কপি হয়েছে।",
+        restoreTitle: "রিকভারি কোড দিয়ে পুনরুদ্ধার",
+        restorePlaceholder: "XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX",
+        restoreBtn: "আইডি পুনরুদ্ধার করুন",
+        restoreOk: "কোড যাচাই হয়েছে! আপনার বন্ধুর পরিচয় এই ব্রাউজারের সাথে যুক্ত হয়েছে।",
+        restoreFail: "কোডটি ভুল বা মেলেনি।",
+        codeAlreadyLinked: "এই ব্রাউজারটি আপনার বন্ধু প্রোফাইলের সাথে যুক্ত।",
+        savedTitle: "সংরক্ষিত চ্যাট (শুধু ব্রাউজারে)",
+        savedIntroBtn: "কীভাবে কাজ করে",
+        savedInfoTitle: "সংরক্ষিত চ্যাট কীভাবে কাজ করে",
+        savedInfoBody: "সংরক্ষিত চ্যাট শুধু আপনার ব্রাউজারের localStorage-এ থাকে — কখনো Firebase-এ আপলোড হয় না। দিনে সর্বোচ্চ ৫টি চ্যাট সেভ করা যায়। ২৪ ঘণ্টা পর পরেরবার অ্যাপ খুললেই এগুলো স্বয়ংক্রিয়ভাবে মুছে যায়।",
+        savedEmpty: "এখনো কোনো সংরক্ষিত চ্যাট নেই। ২৪ ঘণ্টার জন্য স্থানীয় কপি রাখতে চ্যাটের ভেতর \"সেভ\" বাটনে চাপুন।",
+        savedQuota: "আজ সেভ হয়েছে: {n} / ৫",
+        savedLimitReached: "আজকের সীমা শেষ (দিনে সর্বোচ্চ ৫টি চ্যাট)।",
+        savedSuccess: "চ্যাটটি ২৪ ঘণ্টার জন্য আপনার ব্রাউজারে সেভ হয়েছে।",
+        savedNoMsgs: "সেভ করার মতো কোনো মেসেজ নেই।",
+        deleteAll: "সব মুছুন",
+        deleteOne: "মুছুন",
+        expiresIn: "প্রায় {h} ঘণ্টা পর মুছে যাবে",
+        copyText: "টেক্সট কপি",
+        helpTitle: "সহায়তা ও নিরাপত্তা গাইড",
+        feedbackTitle: "মতামত পাঠান",
+        updatesTitle: "আপডেট ও পরিবর্তনসমূহ",
+        termsTitle: "ব্যবহারের শর্তাবলি",
+        privacyTitle: "গোপনীয়তা নীতি",
+        adminTitle: "মডারেটর ড্যাশবোর্ড",
+        fbMsgLabel: "আপনার মতামত বা বাগ রিপোর্ট",
+        fbMsgPlaceholder: "কোনো পরামর্শ, সমস্যা বা অভিজ্ঞতা জানান (সর্বোচ্চ ১০০০ অক্ষর)...",
+        fbContactLabel: "ঐচ্ছিক যোগাযোগ (ইমেইল বা হ্যান্ডেল — পাবলিক হবে না)",
+        fbSubmit: "মতামত পাঠান",
+        fbSuccess: "ধন্যবাদ! আপনার মতামত মডারেটরদের কাছে পৌঁছেছে।",
+        fbCooldown: "আরেকটি মতামত পাঠানোর আগে কয়েক সেকেন্ড অপেক্ষা করুন।",
+        errPermission: "নিরাপত্তা নিয়মের কারণে কাজটি সম্পন্ন হয়নি। অনুগ্রহ করে একটু অপেক্ষা করুন।",
+        errOffline: "নেটওয়ার্ক সমস্যা — ইন্টারনেট সংযোগ পরীক্ষা করুন।",
+        errGeneric: "কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।",
+        errPartnerVanished: "চ্যাট শুরু হওয়ার আগেই অপর পক্ষ চলে গেছেন। আবার খোঁজা হচ্ছে...",
+        errNoConfig: "ডেটাবেস সংযোগ ত্রুটি। ওনারকে databaseURL ও রুলস যাচাই করতে হবে।",
+        adminLoginSub: "শুধুমাত্র admins/ তালিকায় থাকা অ্যাকাউন্টই এখানে প্রবেশ করতে পারবে।",
+        adminEmail: "অ্যাডমিন ইমেইল",
+        adminPass: "পাসওয়ার্ড",
+        adminSignIn: "মডারেটর হিসেবে লগইন",
+        adminSignOut: "লগআউট",
+        adminDenied: "এই অ্যাকাউন্টটি অ্যাডমিন তালিকায় নেই।",
+        adminOnline: "এখন অনলাইনে",
+        adminChatsToday: "আজকের চ্যাট",
+        adminOpenReports: "খোলা রিপোর্ট",
+        adminFeedbackCount: "মতামত সংখ্যা",
+        adminDismiss: "বাতিল",
+        adminWarn: "সতর্ক করুন",
+        adminBan1: "১ দিন ব্যান",
+        adminBan7: "৭ দিন ব্যান",
+        adminBanPerm: "স্থায়ী ব্যান",
+        adminDeleteChat: "রিপোর্টকৃত চ্যাট মুছুন",
+        adminNoReports: "কোনো খোলা রিপোর্ট নেই!",
+        adminNoFeedback: "এখনো কোনো মতামত আসেনি।",
+        adminWarnPrompt: "ব্যবহারকারীকে দেখানোর জন্য সতর্কবার্তা লিখুন:",
+        adminBanReasonPrompt: "ব্যবহারকারীকে দেখানোর জন্য ব্যানের সংক্ষিপ্ত কারণ লিখুন:",
+        adminActionDone: "মডারেশন কাজ সম্পন্ন হয়েছে।",
+        adminRefresh: "রিফ্রেশ",
+        adminFrozenEmpty: "কোনো মেসেজ পাওয়া যায়নি বা চ্যাটটি মুছে ফেলা হয়েছে।",
+        blockedUserSkip: "ব্লক করা ব্যক্তিকে এড়িয়ে যাওয়া হয়েছে। খোঁজা চলছে...",
+        friendChatFail: "বন্ধুর চ্যাট খোলা যায়নি। বন্ধুকেও SUST Strangers খুলতে বলুন।"
+      }
+    };
+
+    function t(key, vars = null) {
+      const dict = I18N[state.lang] || I18N.en;
+      let str = dict[key] ?? I18N.en[key] ?? key;
+      if (vars) {
+        for (const [k, v] of Object.entries(vars)) {
+          str = str.replaceAll(`{${k}}`, String(v));
+        }
+      }
+      return str;
+    }
+
+    // =========================================================================
+    // 5. CRISIS KEYWORD DETECTOR (client-side ONLY, checks user's OWN outgoing msg)
+    // =========================================================================
+    const CRISIS_PATTERNS = [
+      // English
+      /\bkill\s*(my\s*self|myself)\b/i,
+      /\bwant\s*to\s*die\b/i,
+      /\bwanna\s*die\b/i,
+      /\bend\s*(my\s*life|it\s*all)\b/i,
+      /\bsuicid(e|al)\b/i,
+      /\bself[\s-]*harm\b/i,
+      /\bcut\s*myself\b/i,
+      /\bhang\s*myself\b/i,
+      /\bno\s*reason\s*to\s*live\b/i,
+      /\bbetter\s*off\s*dead\b/i,
+      /\btake\s*my\s*(own\s*)?life\b/i,
+      /\boverdose\b/i,
+      // Banglish
+      /\b(morte|mora|morbo|more\s*jabo|more\s*jete|morbo\s*ami)\b/i,
+      /\b(bachbo\s*na|bachte\s*chai\s*na|bache\s*theke\s*lav\s*nai)\b/i,
+      /\b(attohotta|atmahatta|attahotta|attohotya)\b/i,
+      /\b(nijeke\s*shes|nijeke\s*sesh|nijeke\s*mere|jibon\s*shes|jibon\s*sesh)\b/i,
+      /\b(golae\s*dori|golay\s*dori|bish\s*khabo|gach\s*theke\s*laaf)\b/i,
+      /\b(shes\s*kore\s*dibo\s*nijeke|shob\s*shes\s*kore\s*debo)\b/i,
+      // Bangla script
+      /(আত্মহত্যা|আত্মহনন)/,
+      /(মরতে চাই|মরে যেতে চাই|মরে যাব|মরে যাবো|বেঁচে থাকতে চাই না|বাঁচতে চাই না)/,
+      /(নিজেকে শেষ|জীবন শেষ|নিজেকে মেরে|গলায় দড়ি|বিষ খাব|বিষ খাবো|হাত কেটে)/
+    ];
+
+    function looksLikeCrisis(text) {
+      const normalized = String(text || "").trim();
+      if (normalized.length < 3) return false;
+      return CRISIS_PATTERNS.some((rx) => rx.test(normalized));
+    }
+
+    // =========================================================================
+    // 6. LOCAL STORAGE HELPERS (safe JSON, strict 24h auto-purge for saved chats)
+    // =========================================================================
+    function lsGet(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function lsSet(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (_) {
+        showToast("Browser storage is full or unavailable.", true);
+      }
+    }
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+    }
+
+    function purgeExpiredSavedChats() {
+      const now = Date.now();
+      const list = lsGet(STORAGE_KEYS.savedChats, []);
+      const fresh = Array.isArray(list)
+        ? list.filter((item) => item && typeof item.savedAt === "number" && (now - item.savedAt) < APP_LIMITS.SAVED_TTL_MS)
+        : [];
+      if (fresh.length !== (Array.isArray(list) ? list.length : 0)) {
+        lsSet(STORAGE_KEYS.savedChats, fresh);
+      }
+      return fresh;
+    }
+
+    function getSavedQuotaCount() {
+      const q = lsGet(STORAGE_KEYS.savedQuota, { day: todayKey(), count: 0 });
+      if (!q || q.day !== todayKey()) return 0;
+      return Number(q.count) || 0;
+    }
+
+    function bumpSavedQuota() {
+      const day = todayKey();
+      const next = getSavedQuotaCount() + 1;
+      lsSet(STORAGE_KEYS.savedQuota, { day, count: next });
+      return next;
+    }
+
+    function saveCurrentChatLocally() {
+      purgeExpiredSavedChats();
+      if (!state.messages.length) {
+        showToast(t("savedNoMsgs"), true);
+        return;
+      }
+      if (getSavedQuotaCount() >= APP_LIMITS.MAX_SAVED_PER_DAY) {
+        showToast(t("savedLimitReached"), true);
+        return;
+      }
+      const list = lsGet(STORAGE_KEYS.savedChats, []);
+      const snapshot = {
+        id: `s_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        savedAt: Date.now(),
+        label: state.isFriendChat ? t("statusConnectedFriend") : t("statusConnected"),
+        messages: state.messages.map((m) => ({
+          who: m.from === state.uid ? "me" : "peer",
+          text: String(m.text || "").slice(0, APP_LIMITS.MAX_MSG_LEN),
+          ts: Number(m.ts) || Date.now()
+        }))
+      };
+      list.unshift(snapshot);
+      lsSet(STORAGE_KEYS.savedChats, list);
+      bumpSavedQuota();
+      showToast(t("savedSuccess"));
+    }
+
+    function getFriendNicknames() {
+      const map = lsGet(STORAGE_KEYS.friendNicks, {});
+      return map && typeof map === "object" ? map : {};
+    }
+
+    function setFriendNickname(friendId, name) {
+      const map = getFriendNicknames();
+      const clean = String(name || "").trim().slice(0, 40);
+      if (clean) map[friendId] = clean;
+      else delete map[friendId];
+      lsSet(STORAGE_KEYS.friendNicks, map);
+    }
+
+    function displayFriendName(friendId) {
+      const nicks = getFriendNicknames();
+      if (nicks[friendId]) return nicks[friendId];
+      return `${t("statusConnectedFriend")} · ${String(friendId).slice(0, 6)}`;
+    }
+
+    // =========================================================================
+    // 7. WEB CRYPTO HELPERS (128-bit Recovery Code & SHA-256 identity derivation)
+    // =========================================================================
+    function bytesToHex(buf) {
+      return Array.from(new Uint8Array(buf))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    async function sha256Hex(str) {
+      const data = new TextEncoder().encode(str);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return bytesToHex(digest);
+    }
+
+    function generateRecoveryCode() {
+      const bytes = new Uint8Array(16); // 128-bit CSPRNG entropy
+      crypto.getRandomValues(bytes);
+      const hex = bytesToHex(bytes).toUpperCase();
+      return hex.match(/.{1,4}/g).join("-"); // XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX
+    }
+
+    function normalizeRecoveryCode(raw) {
+      const clean = String(raw || "").toUpperCase().replace(/[^0-9A-F]/g, "");
+      if (clean.length !== 32) return null;
+      return clean.match(/.{1,4}/g).join("-");
+    }
+
+    async function deriveIdentityFromCode(formattedCode) {
+      const publicId = (await sha256Hex(`${formattedCode}:pub`)).slice(0, 32);
+      const secretKey = await sha256Hex(`${formattedCode}:sec`);
+      return { publicId, secretKey };
+    }
+
+    function isLikelyUid(str) {
+      return typeof str === "string" && /^[A-Za-z0-9_-]{8,128}$/.test(str);
+    }
+
+    function formatTime(ts) {
+      try {
+        return new Date(ts).toLocaleTimeString(state.lang === "bn" ? "bn-BD" : "en-US", {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function formatDate(ts) {
+      try {
+        return new Date(ts).toLocaleString(state.lang === "bn" ? "bn-BD" : "en-US", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        });
+      } catch (_) {
+        return String(ts);
+      }
+    }
+
+    // =========================================================================
+    // 8. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      lang: lsGet(STORAGE_KEYS.lang, "en") === "bn" ? "bn" : "en",
+      theme: lsGet(STORAGE_KEYS.theme, "dark") === "light" ? "light" : "dark",
+      route: "#/",
+      fbReady: false,
+      connected: navigator.onLine,
+      authUser: null,
+      uid: null,
+      isAdmin: false,
+      isAnonymous: false,
+      ban: null,             // {until, reason} | null
+      warnings: [],          // active unacknowledged warnings
+      blocks: new Set(lsGet(STORAGE_KEYS.localBlocks, [])),
+      friends: {},           // { [friendUid]: true | {addedAt, publicId?} }
+      pings: {},             // { [fromUid]: timestamp }
+      ignoredPings: new Set(),
+      recoveryCodeShown: null, // kept in memory only, cleared on leave/close
+      publicId: (lsGet(STORAGE_KEYS.recoveryMeta, {}) || {}).publicId || null,
+      // Session Quick Check tracking
+      quickCheckPassed: false,
+      recentMatchTimes: [],
+      // Chat / Queue state
+      mode: "idle",          // "idle" | "searching" | "connected" | "ended"
+      endReason: null,       // "peer_left" | "you_left" | "reported" | "friend_left"
+      chatId: null,
+      peerUid: null,
+      isFriendChat: false,
+      messages: [],
+      seenMsgIds: new Set(),
+      peerTyping: false,
+      myKeep: false,
+      peerKeep: false,
+      lastSentLocalMs: 0,
+      lastQueueLocalMs: 0,
+      lastFeedbackLocalMs: 0,
+      typingTimeout: null,
+      myTypingActive: false,
+      claimTimeout: null,
+      searchInterval: null,
+      // Unsubscribe handlers
+      chatUnsubs: [],
+      coreUnsubs: [],
+      queueUnsubs: [],
+      // Admin cache
+      adminReports: [],
+      adminFeedback: [],
+      adminStats: { online: 0, chatsToday: 0 },
+      adminError: ""
+    };
+
+    let fbApp = null;
+    let auth = null;
+    let db = null;
+    let activeModalEl = null;
+
+    // =========================================================================
+    // 9. TOASTS & NETWORK BANNER
+    // =========================================================================
+    function showToast(msg, isError = false, duration = 3600) {
+      const root = document.getElementById("toastRoot");
+      if (!root) return;
+      const node = el("div", { class: isError ? "toast error" : "toast", text: msg });
+      root.appendChild(node);
+      while (root.children.length > 3) root.removeChild(root.firstChild);
+      setTimeout(() => {
+        if (node.parentNode === root) root.removeChild(node);
+      }, duration);
+    }
+
+    function updateNetBanner() {
+      const banner = document.getElementById("netBanner");
+      if (!banner) return;
+      if (!state.connected) {
+        banner.className = "net-banner show";
+        banner.textContent = t("offlineBanner");
+      } else {
+        banner.className = "net-banner";
+        banner.textContent = "";
+      }
+    }
+
+    function handleFirebaseError(err, fallbackKey = "errGeneric") {
+      const code = String((err && err.code) || "").toUpperCase();
+      const msg = String((err && err.message) || "").toUpperCase();
+      if (code.includes("PERMISSION_DENIED") || msg.includes("PERMISSION_DENIED")) {
+        showToast(t("errPermission"), true, 4800);
+      } else if (code.includes("NETWORK") || !navigator.onLine) {
+        showToast(t("errOffline"), true, 4500);
+      } else if (code.includes("UNAVAILABLE")) {
+        showToast(t("errNoConfig"), true, 5200);
+      } else {
+        showToast(t(fallbackKey), true, 4200);
+      }
+    }
+
+    // =========================================================================
+    // 10. FIREBASE INITIALIZATION + APP CHECK
+    // =========================================================================
+    function initFirebase() {
+      if (fbApp) return;
+      fbApp = initializeApp(firebaseConfig);
+      if (RECAPTCHA_SITE_KEY && RECAPTCHA_SITE_KEY.trim().length > 0) {
+        try {
+          initializeAppCheck(fbApp, {
+            provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY.trim()),
+            isTokenAutoRefreshEnabled: true
+          });
+        } catch (err) {
+          console.warn("[SUST Strangers] App Check initialization warning:", err && err.message);
+        }
+      } else {
+        console.warn("[SUST Strangers] RECAPTCHA_SITE_KEY is empty — App Check skipped (local testing mode). Set RECAPTCHA_SITE_KEY before public launch.");
+      }
+      auth = getAuth(fbApp);
+      db = getDatabase(fbApp);
+      state.fbReady = true;
+
+      // Track Realtime Database connection status
+      onValue(ref(db, ".info/connected"), (snap) => {
+        const isUp = snap.val() === true;
+        const wasDown = !state.connected;
+        state.connected = isUp && navigator.onLine;
+        updateNetBanner();
+        if (isUp && state.uid) {
+          registerPresence();
+          if (wasDown && state.mode === "searching") {
+            joinQueueAndMatch();
+          }
+        }
+      });
+
+      onAuthStateChanged(auth, async (user) => {
+        clearCoreListeners();
+        if (!user) {
+          state.authUser = null;
+          state.uid = null;
+          state.isAdmin = false;
+          state.isAnonymous = false;
+          updateHeaderChrome();
+          if (state.route === "#/admin") render();
+          return;
+        }
+        state.authUser = user;
+        state.uid = user.uid;
+        state.isAnonymous = !!user.isAnonymous;
+        await bootstrapUserNode(user);
+        await checkAdminStatus(user);
+        attachCoreListeners();
+        cleanupOrphanChats();
+        updateHeaderChrome();
+        if (state.route === "#/admin" || state.route === "#/chat") render();
+      });
+    }
+
+    async function ensureSignedIn() {
+      initFirebase();
+      if (auth.currentUser) return auth.currentUser;
+      const cred = await signInAnonymously(auth);
+      return cred.user;
+    }
+
+    async function bootstrapUserNode(user) {
+      try {
+        const userRef = ref(db, `users/${user.uid}`);
+        const snap = await get(userRef);
+        if (!snap.exists()) {
+          await set(userRef, { createdAt: serverTimestamp() });
+        }
+      } catch (err) {
+        // Keep app functional even if user node already exists with stricter timing
+        if (String(err && err.message).includes("PERMISSION_DENIED")) {
+          console.warn("[SUST Strangers] User bootstrap skipped:", err.code);
+        }
+      }
+    }
+
+    async function checkAdminStatus(user) {
+      if (!user || user.isAnonymous) {
+        state.isAdmin = false;
+        return false;
+      }
+      try {
+        const snap = await get(ref(db, `admins/${user.uid}`));
+        state.isAdmin = snap.exists() && snap.val() === true;
+      } catch (_) {
+        state.isAdmin = false;
+      }
+      return state.isAdmin;
+    }
+
+    function registerPresence() {
+      if (!state.uid || !db) return;
+      const pRef = ref(db, `presence/${state.uid}`);
+      try {
+        onDisconnect(pRef).remove();
+        set(pRef, serverTimestamp());
+      } catch (_) {}
+    }
+
+    function clearCoreListeners() {
+      for (const fn of state.coreUnsubs) {
+        try { fn(); } catch (_) {}
+      }
+      state.coreUnsubs = [];
+    }
+
+    function attachCoreListeners() {
+      if (!state.uid || !db) return;
+      registerPresence();
+
+      // 1) Ban status (owner read only)
+      const banRef = ref(db, `bans/${state.uid}`);
+      state.coreUnsubs.push(
+        onValue(banRef, (snap) => {
+          const val = snap.val();
+          if (val && typeof val === "object") {
+            const until = val.until;
+            const active = until === "permanent" || (typeof until === "number" && until > Date.now());
+            state.ban = active ? { until, reason: String(val.reason || "") } : null;
+            if (active) {
+              leaveQueueSilently();
+              if (state.chatId) endChatLocally("you_left");
+              render();
+            }
+          } else {
+            state.ban = null;
+          }
+        }, () => {})
+      );
+
+      // 2) Warnings (owner read only; acknowledge sets acknowledged=true only)
+      const warnRef = ref(db, `warnings/${state.uid}`);
+      state.coreUnsubs.push(
+        onValue(warnRef, (snap) => {
+          const obj = snap.val() || {};
+          const unack = [];
+          for (const [id, item] of Object.entries(obj)) {
+            if (item && item.acknowledged !== true && item.text) {
+              unack.push({ id, text: String(item.text), ts: item.ts || 0 });
+            }
+          }
+          state.warnings = unack;
+          if (unack.length > 0 && !activeModalEl && !state.ban) {
+            openWarningModal(unack[0]);
+          }
+        }, () => {})
+      );
+
+      // 3) Blocks list (owner read/write only)
+      const blocksRef = ref(db, `blocks/${state.uid}`);
+      state.coreUnsubs.push(
+        onValue(blocksRef, (snap) => {
+          const obj = snap.val() || {};
+          state.blocks = new Set(Object.keys(obj).filter((k) => obj[k] === true));
+          lsSet(STORAGE_KEYS.localBlocks, Array.from(state.blocks));
+        }, () => {})
+      );
+
+      // 4) Friends list (owner read only)
+      const friendsRef = ref(db, `friends/${state.uid}`);
+      state.coreUnsubs.push(
+        onValue(friendsRef, (snap) => {
+          state.friends = snap.val() || {};
+          updateHeaderChrome();
+        }, () => {})
+      );
+
+      // 5) Friend pings ("Friend wants to chat")
+      const pingsRef = ref(db, `pings/${state.uid}`);
+      state.coreUnsubs.push(
+        onValue(pingsRef, (snap) => {
+          const obj = snap.val() || {};
+          state.pings = {};
+          const now = Date.now();
+          for (const [fromUid, ts] of Object.entries(obj)) {
+            if (typeof ts === "number" && (now - ts) < 10 * 60 * 1000 && !state.ignoredPings.has(`${fromUid}_${ts}`)) {
+              state.pings[fromUid] = ts;
+            }
+          }
+          updateHeaderChrome();
+          const entries = Object.entries(state.pings);
+          if (entries.length > 0 && !activeModalEl && !state.ban) {
+            const [fromUid, ts] = entries[0];
+            if (!(state.isFriendChat && state.peerUid === fromUid && state.mode === "connected")) {
+              openIncomingPingModal(fromUid, ts);
+            }
+          }
+        }, () => {})
+      );
+
+      // 6) Inbox (claim notification OR mutual friend chat pointer)
+      const inboxRef = ref(db, `inbox/${state.uid}`);
+      state.coreUnsubs.push(
+        onValue(inboxRef, async (snap) => {
+          const chatId = snap.val();
+          if (!chatId || typeof chatId !== "string") return;
+          if (state.chatId === chatId) {
+            remove(inboxRef).catch(() => {});
+            return;
+          }
+          await handleIncomingInboxChat(chatId);
+        }, () => {})
+      );
+    }
+
+    async function cleanupOrphanChats() {
+      if (!state.uid || !db) return;
+      try {
+        const idxRef = ref(db, `users/${state.uid}/chats`);
+        const snap = await get(idxRef);
+        if (!snap.exists()) return;
+        const entries = snap.val() || {};
+        const now = Date.now();
+        for (const [cid, createdAt] of Object.entries(entries)) {
+          if (typeof createdAt !== "number" || (now - createdAt) < APP_LIMITS.ORPHAN_TTL_MS) continue;
+          try {
+            const cSnap = await get(ref(db, `chats/${cid}`));
+            if (!cSnap.exists()) {
+              await remove(ref(db, `users/${state.uid}/chats/${cid}`));
+              continue;
+            }
+            const data = cSnap.val() || {};
+            if (data.reported === true) continue; // never delete reported chats
+            const members = Object.keys(data.members || {});
+            const left = data.left || {};
+            const allLeft = members.length > 0 && members.every((m) => left[m] === true);
+            if (allLeft) {
+              await remove(ref(db, `chats/${cid}`));
+              await remove(ref(db, `users/${state.uid}/chats/${cid}`));
+            }
+          } catch (_) {}
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 11. RECOVERY CODE PROFILE BINDING & RESTORE
+    // =========================================================================
+    async function ensureRecoveryCode() {
+      await ensureSignedIn();
+      if (state.recoveryCodeShown) return state.recoveryCodeShown;
+      const code = generateRecoveryCode();
+      const { publicId, secretKey } = await deriveIdentityFromCode(code);
+      try {
+        // Atomic write-once secret marker + auth proof + device link enforced by RTDB rules
+        const updates = {};
+        updates[`profiles/${publicId}/sec`] = secretKey;
+        updates[`profiles/${publicId}/authProofs/${state.uid}`] = secretKey;
+        updates[`profiles/${publicId}/devices/${state.uid}`] = true;
+        updates[`users/${state.uid}/publicId`] = publicId;
+        await update(ref(db), updates);
+        state.publicId = publicId;
+        state.recoveryCodeShown = code;
+        lsSet(STORAGE_KEYS.recoveryMeta, { publicId });
+        return code;
+      } catch (err) {
+        handleFirebaseError(err);
+        return null;
+      }
+    }
+
+    async function restoreWithRecoveryCode(rawInput) {
+      await ensureSignedIn();
+      const normalized = normalizeRecoveryCode(rawInput);
+      if (!normalized) return { ok: false, msg: t("restoreFail") };
+      const { publicId, secretKey } = await deriveIdentityFromCode(normalized);
+      try {
+        // Rules reject write if secretKey !== stored profiles/{publicId}/sec (write-once proof check)
+        const updates = {};
+        updates[`profiles/${publicId}/authProofs/${state.uid}`] = secretKey;
+        updates[`profiles/${publicId}/devices/${state.uid}`] = true;
+        updates[`users/${state.uid}/publicId`] = publicId;
+        await update(ref(db), updates);
+
+        const pfSnap = await get(ref(db, `profiles/${publicId}/friendList`));
+        if (pfSnap.exists()) {
+          const list = pfSnap.val() || {};
+          for (const [fUid, fVal] of Object.entries(list)) {
+            if (fUid && fUid !== state.uid && fVal === true) {
+              setFriendNickname(fUid, getFriendNicknames()[fUid] || `Restored · ${fUid.slice(0, 5)}`);
+            }
+          }
+        }
+        state.publicId = publicId;
+        lsSet(STORAGE_KEYS.recoveryMeta, { publicId });
+        return { ok: true, msg: t("restoreOk") };
+      } catch (_) {
+        return { ok: false, msg: t("restoreFail") };
+      }
+    }
+
+    // =========================================================================
+    // 12. QUEUE, CLAIMS & MATCHING ENGINE (race-safe first-writer-wins claims)
+    // =========================================================================
+    function shouldRequireQuickCheck() {
+      if (!state.quickCheckPassed) return true;
+      const now = Date.now();
+      state.recentMatchTimes = state.recentMatchTimes.filter((ts) => (now - ts) < APP_LIMITS.RAPID_MATCH_WINDOW_MS);
+      return state.recentMatchTimes.length >= APP_LIMITS.RAPID_MATCH_COUNT;
+    }
+
+    function requestStartMatch() {
+      if (!lsGet(STORAGE_KEYS.ageAccepted, false)) {
+        openAgeTermsModal(() => requestStartMatch());
+        return;
+      }
+      if (state.ban) {
+        if (state.route !== "#/chat") window.location.hash = "#/chat";
+        else render();
+        return;
+      }
+      if (shouldRequireQuickCheck()) {
+        openQuickCheckModal(() => {
+          state.quickCheckPassed = true;
+          state.recentMatchTimes = [];
+          beginMatchingFlow();
+        });
+        return;
+      }
+      beginMatchingFlow();
+    }
+
+    async function beginMatchingFlow() {
+      if (state.route !== "#/chat") window.location.hash = "#/chat";
+      const elapsed = Date.now() - state.lastQueueLocalMs;
+      if (elapsed < APP_LIMITS.QUEUE_COOLDOWN_MS) {
+        showToast(t("queueCooldown"), true);
+        return;
+      }
+      try {
+        await ensureSignedIn();
+      } catch (err) {
+        handleFirebaseError(err);
+        return;
+      }
+      if (state.ban) {
+        render();
+        return;
+      }
+      if (state.chatId) {
+        await leaveCurrentChat(true);
+      }
+      state.recentMatchTimes.push(Date.now());
+      state.mode = "searching";
+      state.endReason = null;
+      state.messages = [];
+      state.seenMsgIds.clear();
+      state.peerTyping = false;
+      state.myKeep = false;
+      state.peerKeep = false;
+      state.isFriendChat = false;
+      render();
+      await joinQueueAndMatch();
+    }
+
+    function clearQueueWatchers() {
+      for (const fn of state.queueUnsubs) {
+        try { fn(); } catch (_) {}
+      }
+      state.queueUnsubs = [];
+      if (state.searchInterval) {
+        clearInterval(state.searchInterval);
+        state.searchInterval = null;
+      }
+      if (state.claimTimeout) {
+        clearTimeout(state.claimTimeout);
+        state.claimTimeout = null;
+      }
+    }
+
+    async function leaveQueueSilently() {
+      clearQueueWatchers();
+      if (!state.uid || !db) return;
+      try {
+        await remove(ref(db, `queue/${state.uid}`));
+      } catch (_) {}
+    }
+
+    async function cancelSearch() {
+      await leaveQueueSilently();
+      state.mode = "idle";
+      render();
+    }
+
+    async function joinQueueAndMatch() {
+      if (!state.uid || !db || state.ban) return;
+      clearQueueWatchers();
+      const myQueueRef = ref(db, `queue/${state.uid}`);
+      const myLastQRef = ref(db, `users/${state.uid}/lastQueueAt`);
+
+      try {
+        // Atomic multi-path update enforces server cooldown: now - lastQueueAt >= 3000ms
+        const qUpdates = {};
+        qUpdates[`queue/${state.uid}`] = { t: serverTimestamp() };
+        qUpdates[`users/${state.uid}/lastQueueAt`] = serverTimestamp();
+        await update(ref(db), qUpdates);
+        state.lastQueueLocalMs = Date.now();
+        onDisconnect(myQueueRef).remove();
+      } catch (err) {
+        handleFirebaseError(err, "queueCooldown");
+        state.mode = "idle";
+        render();
+        return;
+      }
+
+      // Listen for someone claiming our waiting slot
+      const myClaimRef = ref(db, `claims/${state.uid}`);
+      state.queueUnsubs.push(
+        onValue(myClaimRef, async (snap) => {
+          if (state.mode !== "searching") return;
+          const claim = snap.val();
+          if (!claim || !claim.by || !claim.chatId) return;
+          const claimerUid = String(claim.by);
+          // Blocked-side safety: auto-reject/leave claim from someone we blocked
+          if (state.blocks.has(claimerUid)) {
+            await remove(myClaimRef).catch(() => {});
+            showToast(t("blockedUserSkip"));
+            return;
+          }
+          // Wait briefly for the claimer to deliver the chat via inbox/{uid} or direct chat check
+          const cId = String(claim.chatId);
+          setTimeout(async () => {
+            if (state.mode !== "searching" || state.chatId === cId) return;
+            try {
+              const cSnap = await get(ref(db, `chats/${cId}`));
+              if (cSnap.exists()) {
+                const cData = cSnap.val() || {};
+                if (cData.members && cData.members[state.uid] === true) {
+                  await attachToChat(cId, claimerUid, false);
+                  remove(myClaimRef).catch(() => {});
+                }
+              } else {
+                // Claimer vanished before creating chat — release our claim
+                await remove(myClaimRef).catch(() => {});
+              }
+            } catch (_) {}
+          }, 900);
+        }, () => {})
+      );
+
+      // Actively try matching with waiting peers (oldest first, limit small to minimize reads)
+      let busyTrying = false;
+      const attemptMatch = async () => {
+        if (busyTrying || state.mode !== "searching" || !state.uid) return;
+        busyTrying = true;
+        try {
+          const qSnap = await get(query(ref(db, "queue"), orderByChild("t"), limitToFirst(12)));
+          if (state.mode !== "searching") return;
+          const list = qSnap.val() || {};
+          const candidates = Object.entries(list)
+            .filter(([uid, v]) => uid !== state.uid && v && !state.blocks.has(uid))
+            .sort((a, b) => (Number(a[1].t) || 0) - (Number(b[1].t) || 0));
+
+          for (const [targetUid] of candidates) {
+            if (state.mode !== "searching") break;
+            const chatId = `c_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+            const claimed = await tryClaimPeer(targetUid, chatId);
+            if (!claimed) continue;
+
+            // Create chat + index + notify peer via inbox in one atomic update
+            const updates = {};
+            updates[`chats/${chatId}/uA`] = state.uid;
+            updates[`chats/${chatId}/uB`] = targetUid;
+            updates[`chats/${chatId}/members/${state.uid}`] = true;
+            updates[`chats/${chatId}/members/${targetUid}`] = true;
+            updates[`chats/${chatId}/createdAt`] = serverTimestamp();
+            updates[`chats/${chatId}/reported`] = false;
+            updates[`inbox/${targetUid}`] = chatId;
+            updates[`queue/${state.uid}`] = null;
+            updates[`queue/${targetUid}`] = null;
+            updates[`users/${state.uid}/chats/${chatId}`] = serverTimestamp();
+            updates[`stats/${todayKey()}/chats/${chatId}`] = true;
+
+            try {
+              await update(ref(db), updates);
+              await attachToChat(chatId, targetUid, false);
+              // Clean up our claim after peer attaches (give them a moment)
+              setTimeout(() => { remove(ref(db, `claims/${targetUid}`)).catch(() => {}); }, 4000);
+              return;
+            } catch (err) {
+              // Peer might have vanished from queue or banned mid-race
+              remove(ref(db, `claims/${targetUid}`)).catch(() => {});
+              console.warn("[SUST Strangers] Match race retry:", err && err.code);
+            }
+          }
+        } catch (err) {
+          if (String(err && err.code).includes("PERMISSION_DENIED")) {
+            handleFirebaseError(err);
+            cancelSearch();
+          }
+        } finally {
+          busyTrying = false;
+        }
+      };
+
+      await attemptMatch();
+      state.searchInterval = setInterval(attemptMatch, 2400);
+    }
+
+    async function tryClaimPeer(targetUid, chatId) {
+      try {
+        const claimRef = ref(db, `claims/${targetUid}`);
+        // Create-only: rules verify !data.exists(), queue/{targetUid} exists, auth.uid in queue, target != auth.uid
+        await set(claimRef, {
+          by: state.uid,
+          chatId,
+          t: serverTimestamp()
+        });
+        return true;
+      } catch (_) {
+        return false; // someone else grabbed them first, or target left queue
+      }
+    }
+
+    async function handleIncomingInboxChat(chatId) {
+      if (!state.uid || !db) return;
+      try {
+        const cSnap = await get(ref(db, `chats/${chatId}`));
+        const inboxRef = ref(db, `inbox/${state.uid}`);
+        if (!cSnap.exists()) {
+          await remove(inboxRef).catch(() => {});
+          return;
+        }
+        const data = cSnap.val() || {};
+        const members = data.members || {};
+        if (members[state.uid] !== true) {
+          await remove(inboxRef).catch(() => {});
+          return;
+        }
+        const peerUid = Object.keys(members).find((u) => u !== state.uid);
+        if (!peerUid) {
+          await remove(inboxRef).catch(() => {});
+          return;
+        }
+        // Check block list on receiving side too
+        if (state.blocks.has(peerUid)) {
+          await set(ref(db, `chats/${chatId}/left/${state.uid}`), true).catch(() => {});
+          await remove(inboxRef).catch(() => {});
+          showToast(t("blockedUserSkip"));
+          return;
+        }
+        const isFriendChat = data.isFriendChat === true;
+        // If we are searching and this is a random match, connect immediately
+        if (!isFriendChat && state.mode === "searching") {
+          await remove(inboxRef).catch(() => {});
+          await set(ref(db, `users/${state.uid}/chats/${chatId}`), serverTimestamp()).catch(() => {});
+          await attachToChat(chatId, peerUid, false);
+          return;
+        }
+        // If it's a mutual friend chat and we are not busy in the same chat
+        if (isFriendChat && state.mode !== "connected") {
+          await remove(inboxRef).catch(() => {});
+          await set(ref(db, `users/${state.uid}/chats/${chatId}`), serverTimestamp()).catch(() => {});
+          await attachToChat(chatId, peerUid, true);
+        }
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 13. ACTIVE CHAT LIFECYCLE (messages, typing, leave, block, report, keep)
+    // =========================================================================
+    function clearChatListeners() {
+      for (const fn of state.chatUnsubs) {
+        try { fn(); } catch (_) {}
+      }
+      state.chatUnsubs = [];
+      if (state.typingTimeout) {
+        clearTimeout(state.typingTimeout);
+        state.typingTimeout = null;
+      }
+      state.myTypingActive = false;
+    }
+
+    async function attachToChat(chatId, peerUid, isFriendChat = false) {
+      clearQueueWatchers();
+      clearChatListeners();
+      state.chatId = chatId;
+      state.peerUid = peerUid;
+      state.isFriendChat = isFriendChat;
+      state.mode = "connected";
+      state.endReason = null;
+      state.messages = [];
+      state.seenMsgIds.clear();
+      state.peerTyping = false;
+      state.myKeep = false;
+      state.peerKeep = false;
+      state.recoveryCodeShown = null; // drop sensitive code from memory when entering chat
+
+      // Ensure our left/typing disconnect cleanup is armed
+      const myLeftRef = ref(db, `chats/${chatId}/left/${state.uid}`);
+      const myTypingRef = ref(db, `chats/${chatId}/typing/${state.uid}`);
+      try {
+        onDisconnect(myLeftRef).set(true);
+        onDisconnect(myTypingRef).remove();
+      } catch (_) {}
+
+      // Remove ourselves from queue cleanly
+      remove(ref(db, `queue/${state.uid}`)).catch(() => {});
+      remove(ref(db, `claims/${state.uid}`)).catch(() => {});
+
+      // 1) Messages listener (plain text rendered strictly via textContent)
+      const msgsRef = query(ref(db, `chats/${chatId}/messages`), limitToLast(200));
+      state.chatUnsubs.push(
+        onChildAdded(msgsRef, (snap) => {
+          const val = snap.val();
+          if (!val || state.seenMsgIds.has(snap.key)) return;
+          state.seenMsgIds.add(snap.key);
+          state.messages.push({
+            id: snap.key,
+            from: String(val.from || ""),
+            text: String(val.text || ""),
+            ts: typeof val.ts === "number" ? val.ts : Date.now()
+          });
+          appendSingleMessageNode(state.messages[state.messages.length - 1]);
+        }, () => {})
+      );
+
+      // 2) Typing indicator (peer only)
+      const peerTypingRef = ref(db, `chats/${chatId}/typing/${peerUid}`);
+      state.chatUnsubs.push(
+        onValue(peerTypingRef, (snap) => {
+          state.peerTyping = snap.val() === true;
+          updateTypingBar();
+        }, () => {})
+      );
+
+      // 3) Left flags — handle peer leaving & safe auto-deletion when BOTH left and !reported
+      const leftRef = ref(db, `chats/${chatId}/left`);
+      state.chatUnsubs.push(
+        onValue(leftRef, async (snap) => {
+          const left = snap.val() || {};
+          const peerLeft = left[peerUid] === true;
+          const iLeft = left[state.uid] === true;
+          if (peerLeft && state.mode === "connected") {
+            state.mode = "ended";
+            state.endReason = state.isFriendChat ? "friend_left" : "peer_left";
+            clearTypingNow();
+            renderChatEndedState();
+          }
+          if (peerLeft && iLeft) {
+            await tryDeleteEndedChat(chatId);
+          }
+        }, () => {})
+      );
+
+      // 4) Keeps (mutual "Keep as friend")
+      const keepsRef = ref(db, `keeps/${chatId}`);
+      state.chatUnsubs.push(
+        onValue(keepsRef, async (snap) => {
+          const keeps = snap.val() || {};
+          const wasMutual = state.myKeep && state.peerKeep;
+          state.myKeep = keeps[state.uid] === true;
+          state.peerKeep = keeps[peerUid] === true;
+          if (state.myKeep && state.peerKeep && !wasMutual) {
+            try {
+              await set(ref(db, `friends/${state.uid}/${peerUid}`), true);
+              if (state.publicId) {
+                await set(ref(db, `profiles/${state.publicId}/friendList/${peerUid}`), true).catch(() => {});
+              }
+              showToast(t("keptMutual"));
+            } catch (_) {}
+          }
+          updateKeepButtonUI();
+        }, () => {})
+      );
+
+      if (state.route !== "#/chat") window.location.hash = "#/chat";
+      render();
+    }
+
+    async function tryDeleteEndedChat(chatId) {
+      if (!chatId || !db || !state.uid) return;
+      try {
+        const repSnap = await get(ref(db, `chats/${chatId}/reported`));
+        if (repSnap.val() === true) return; // NEVER delete reported chats
+        await remove(ref(db, `chats/${chatId}`));
+        await remove(ref(db, `users/${state.uid}/chats/${chatId}`)).catch(() => {});
+      } catch (_) {
+        // Peer may have deleted it already, or it was just reported
+      }
+    }
+
+    function clearTypingNow() {
+      if (!state.chatId || !state.uid || !db) return;
+      if (state.typingTimeout) {
+        clearTimeout(state.typingTimeout);
+        state.typingTimeout = null;
+      }
+      if (state.myTypingActive) {
+        state.myTypingActive = false;
+        set(ref(db, `chats/${state.chatId}/typing/${state.uid}`), false).catch(() => {});
+      }
+    }
+
+    function notifyTyping() {
+      if (state.mode !== "connected" || !state.chatId || !state.uid) return;
+      if (!state.myTypingActive) {
+        state.myTypingActive = true;
+        set(ref(db, `chats/${state.chatId}/typing/${state.uid}`), true).catch(() => {});
+      }
+      if (state.typingTimeout) clearTimeout(state.typingTimeout);
+      state.typingTimeout = setTimeout(() => {
+        clearTypingNow();
+      }, 2200);
+    }
+
+    async function sendChatMessage(rawText) {
+      if (state.mode !== "connected" || !state.chatId || !state.uid) return false;
+      const text = String(rawText || "").replace(/\r\n/g, "\n").trim();
+      if (!text) return false;
+      if (text.length > APP_LIMITS.MAX_MSG_LEN) {
+        showToast(t("msgTooLong"), true);
+        return false;
+      }
+      if (Date.now() - state.lastSentLocalMs < APP_LIMITS.MSG_COOLDOWN_MS) {
+        showToast(t("msgRateLimit"), true);
+        return false;
+      }
+
+      // Client-side crisis keyword detection on user's OWN outgoing message
+      if (looksLikeCrisis(text)) {
+        openCrisisModal();
+      }
+
+      const msgKey = push(ref(db, `chats/${state.chatId}/messages`)).key;
+      const updates = {};
+      updates[`chats/${state.chatId}/messages/${msgKey}`] = {
+        from: state.uid,
+        text,
+        ts: serverTimestamp()
+      };
+      // Per-sender rate limit anchor mirrored in RTDB rules
+      updates[`chats/${state.chatId}/lastSent/${state.uid}`] = serverTimestamp();
+
+      clearTypingNow();
+      try {
+        await update(ref(db), updates);
+        state.lastSentLocalMs = Date.now();
+        return true;
+      } catch (err) {
+        handleFirebaseError(err, "msgRateLimit");
+        return false;
+      }
+    }
+
+    function endChatLocally(reason) {
+      clearChatListeners();
+      clearQueueWatchers();
+      state.mode = "ended";
+      state.endReason = reason;
+      state.chatId = null;
+      state.peerUid = null;
+      state.peerTyping = false;
+      state.recoveryCodeShown = null;
+    }
+
+    async function leaveCurrentChat(silent = false) {
+      const cid = state.chatId;
+      const peer = state.peerUid;
+      clearTypingNow();
+      clearChatListeners();
+      if (cid && state.uid && db) {
+        try {
+          onDisconnect(ref(db, `chats/${cid}/left/${state.uid}`)).cancel();
+          onDisconnect(ref(db, `chats/${cid}/typing/${state.uid}`)).cancel();
+        } catch (_) {}
+        try {
+          await set(ref(db, `chats/${cid}/left/${state.uid}`), true);
+          if (peer) {
+            const leftSnap = await get(ref(db, `chats/${cid}/left/${peer}`));
+            if (leftSnap.val() === true) {
+              await tryDeleteEndedChat(cid);
+            }
+          }
+        } catch (_) {}
+      }
+      state.chatId = null;
+      state.peerUid = null;
+      state.peerTyping = false;
+      state.myKeep = false;
+      state.peerKeep = false;
+      state.recoveryCodeShown = null;
+      if (!silent) {
+        state.mode = "ended";
+        state.endReason = "you_left";
+        render();
+      }
+    }
+
+    async function blockCurrentPeer() {
+      const peer = state.peerUid;
+      if (!peer || !state.uid) return;
+      try {
+        await set(ref(db, `blocks/${state.uid}/${peer}`), true);
+        state.blocks.add(peer);
+        lsSet(STORAGE_KEYS.localBlocks, Array.from(state.blocks));
+      } catch (err) {
+        handleFirebaseError(err);
+      }
+      await leaveCurrentChat(false);
+    }
+
+    async function submitReportAndNext(reason) {
+      if (!REPORT_REASONS.includes(reason)) return;
+      const cid = state.chatId;
+      const peer = state.peerUid;
+      if (!cid || !peer || !state.uid) return;
+      const reportKey = push(ref(db, "reports")).key;
+      const updates = {};
+      updates[`reports/${reportKey}`] = {
+        reporter: state.uid,
+        reported: peer,
+        chatId: cid,
+        reason,
+        status: "open",
+        t: serverTimestamp()
+      };
+      // Freeze evidence atomically in the same multi-path update
+      updates[`chats/${cid}/reported`] = true;
+      updates[`chats/${cid}/left/${state.uid}`] = true;
+      try {
+        await update(ref(db), updates);
+        clearChatListeners();
+        state.chatId = null;
+        state.peerUid = null;
+        state.mode = "ended";
+        state.endReason = "reported";
+        showToast(t("reportDoneToast"));
+        // Auto-rematch shortly after
+        setTimeout(() => {
+          if (state.route === "#/chat" && !state.ban) beginMatchingFlow();
+        }, 900);
+      } catch (err) {
+        handleFirebaseError(err, "reportErrToast");
+      }
+    }
+
+    async function keepCurrentPeerAsFriend() {
+      if (!state.chatId || !state.uid || state.isFriendChat) return;
+      try {
+        await set(ref(db, `keeps/${state.chatId}/${state.uid}`), true);
+        state.myKeep = true;
+        updateKeepButtonUI();
+      } catch (err) {
+        handleFirebaseError(err);
+      }
+    }
+
+    // =========================================================================
+    // 14. FRIENDS PINGS & FRIEND CHAT
+    // =========================================================================
+    async function sendFriendPing(friendUid) {
+      await ensureSignedIn();
+      if (!isLikelyUid(friendUid) || !state.friends[friendUid]) return;
+      try {
+        await set(ref(db, `pings/${friendUid}/${state.uid}`), serverTimestamp());
+        showToast(t("pingSent"));
+      } catch (err) {
+        handleFirebaseError(err, "friendChatFail");
+      }
+    }
+
+    async function startFriendChat(friendUid, pingTs = null) {
+      await ensureSignedIn();
+      if (!isLikelyUid(friendUid) || state.ban) return;
+      if (state.chatId) {
+        await leaveCurrentChat(true);
+      }
+      if (pingTs) {
+        state.ignoredPings.add(`${friendUid}_${pingTs}`);
+        remove(ref(db, `pings/${state.uid}/${friendUid}`)).catch(() => {});
+      }
+      const chatId = `fc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+      const updates = {};
+      updates[`chats/${chatId}/uA`] = state.uid;
+      updates[`chats/${chatId}/uB`] = friendUid;
+      updates[`chats/${chatId}/members/${state.uid}`] = true;
+      updates[`chats/${chatId}/members/${friendUid}`] = true;
+      updates[`chats/${chatId}/createdAt`] = serverTimestamp();
+      updates[`chats/${chatId}/reported`] = false;
+      updates[`chats/${chatId}/isFriendChat`] = true;
+      updates[`inbox/${friendUid}`] = chatId;
+      updates[`users/${state.uid}/chats/${chatId}`] = serverTimestamp();
+      try {
+        await update(ref(db), updates);
+        await attachToChat(chatId, friendUid, true);
+      } catch (err) {
+        handleFirebaseError(err, "friendChatFail");
+      }
+    }
+
+    async function removeFriendRecord(friendUid) {
+      if (!state.uid || !friendUid) return;
+      try {
+        await remove(ref(db, `friends/${state.uid}/${friendUid}`));
+        setFriendNickname(friendUid, "");
+        if (state.publicId) {
+          remove(ref(db, `profiles/${state.publicId}/friendList/${friendUid}`)).catch(() => {});
+        }
+      } catch (err) {
+        handleFirebaseError(err);
+      }
+    }
+
+    // =========================================================================
+    // 15. FEEDBACK SUBMISSION
+    // =========================================================================
+    async function submitFeedback(message, contact) {
+      const msg = String(message || "").trim();
+      const ct = String(contact || "").trim();
+      if (!msg || msg.length > APP_LIMITS.MAX_FEEDBACK_LEN) return false;
+      if (ct.length > APP_LIMITS.MAX_CONTACT_LEN) return false;
+      if (Date.now() - state.lastFeedbackLocalMs < APP_LIMITS.FEEDBACK_COOLDOWN_MS) {
+        showToast(t("fbCooldown"), true);
+        return false;
+      }
+      try {
+        await ensureSignedIn();
+        const fKey = push(ref(db, "feedback")).key;
+        const updates = {};
+        const payload = {
+          uid: state.uid,
+          message: msg,
+          t: serverTimestamp()
+        };
+        if (ct) payload.contact = ct;
+        updates[`feedback/${fKey}`] = payload;
+        updates[`users/${state.uid}/lastFeedbackAt`] = serverTimestamp();
+        await update(ref(db), updates);
+        state.lastFeedbackLocalMs = Date.now();
+        showToast(t("fbSuccess"));
+        return true;
+      } catch (err) {
+        handleFirebaseError(err, "fbCooldown");
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 16. ADMIN MODERATION ACTIONS (strictly protected by admins/{uid} rules)
+    // =========================================================================
+    async function adminSignIn(email, password) {
+      initFirebase();
+      state.adminError = "";
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+        const ok = await checkAdminStatus(cred.user);
+        if (!ok) {
+          state.adminError = t("adminDenied");
+          await signOut(auth);
+          render();
+          return;
+        }
+        await loadAdminDashboard();
+        render();
+      } catch (err) {
+        state.adminError = err && err.message ? String(err.message) : t("adminDenied");
+        render();
+      }
+    }
+
+    async function loadAdminDashboard() {
+      if (!state.isAdmin || !db) return;
+      try {
+        const [repSnap, fbSnap, presSnap, chatsTodaySnap] = await Promise.all([
+          get(query(ref(db, "reports"), limitToLast(60))),
+          get(query(ref(db, "feedback"), limitToLast(60))),
+          get(ref(db, "presence")),
+          get(ref(db, `stats/${todayKey()}/chats`))
+        ]);
+
+        const rawReports = repSnap.val() || {};
+        const openReports = [];
+        for (const [id, r] of Object.entries(rawReports)) {
+          if (!r || r.status === "resolved") continue;
+          let messages = [];
+          try {
+            const cSnap = await get(ref(db, `chats/${r.chatId}/messages`));
+            if (cSnap.exists()) {
+              messages = Object.entries(cSnap.val() || {})
+                .map(([mid, m]) => ({ id: mid, from: m.from, text: m.text, ts: m.ts || 0 }))
+                .sort((a, b) => a.ts - b.ts);
+            }
+          } catch (_) {}
+          openReports.push({ id, ...r, messages });
+        }
+        openReports.sort((a, b) => (b.t || 0) - (a.t || 0));
+        state.adminReports = openReports;
+
+        const rawFb = fbSnap.val() || {};
+        state.adminFeedback = Object.entries(rawFb)
+          .map(([id, f]) => ({ id, ...f }))
+          .sort((a, b) => (b.t || 0) - (a.t || 0));
+
+        state.adminStats = {
+          online: Object.keys(presSnap.val() || {}).length,
+          chatsToday: Object.keys(chatsTodaySnap.val() || {}).length
+        };
+      } catch (err) {
+        handleFirebaseError(err);
+      }
+      render();
+    }
+
+    async function adminDismissReport(reportId) {
+      if (!state.isAdmin) return;
+      try {
+        await update(ref(db, `reports/${reportId}`), { status: "resolved" });
+        showToast(t("adminActionDone"));
+        await loadAdminDashboard();
+      } catch (err) { handleFirebaseError(err); }
+    }
+
+    async function adminWarnUser(report) {
+      if (!state.isAdmin) return;
+      openTextPromptModal(t("adminWarnPrompt"), "Please follow SUST Strangers community safety guidelines.", async (text) => {
+        if (!text) return;
+        try {
+          const wKey = push(ref(db, `warnings/${report.reported}`)).key;
+          const updates = {};
+          updates[`warnings/${report.reported}/${wKey}`] = {
+            text: text.slice(0, 500),
+            ts: serverTimestamp(),
+            acknowledged: false
+          };
+          updates[`reports/${report.id}/status`] = "resolved";
+          await update(ref(db), updates);
+          showToast(t("adminActionDone"));
+          await loadAdminDashboard();
+        } catch (err) { handleFirebaseError(err); }
+      });
+    }
+
+    async function adminBanUser(report, durationMsOrPerm) {
+      if (!state.isAdmin) return;
+      openTextPromptModal(t("adminBanReasonPrompt"), "Abuse or safety rule violation.", async (reason) => {
+        if (!reason) return;
+        try {
+          const until = durationMsOrPerm === "permanent" ? "permanent" : Date.now() + durationMsOrPerm;
+          const updates = {};
+          updates[`bans/${report.reported}`] = {
+            until,
+            reason: reason.slice(0, 300)
+          };
+          updates[`queue/${report.reported}`] = null;
+          updates[`reports/${report.id}/status`] = "resolved";
+          await update(ref(db), updates);
+          showToast(t("adminActionDone"));
+          await loadAdminDashboard();
+        } catch (err) { handleFirebaseError(err); }
+      });
+    }
+
+    async function adminDeleteReportedChat(report) {
+      if (!state.isAdmin) return;
+      try {
+        const updates = {};
+        updates[`chats/${report.chatId}`] = null;
+        updates[`reports/${report.id}/status`] = "resolved";
+        await update(ref(db), updates);
+        showToast(t("adminActionDone"));
+        await loadAdminDashboard();
+      } catch (err) { handleFirebaseError(err); }
+    }
+
+    // =========================================================================
+    // 17. MODAL ENGINE (accessible, focus-managed, Escape closes where safe)
+    // =========================================================================
+    function closeModal() {
+      if (activeModalEl && activeModalEl.parentNode) {
+        activeModalEl.parentNode.removeChild(activeModalEl);
+      }
+      activeModalEl = null;
+      state.recoveryCodeShown = null; // purge code from memory when modal closes
+    }
+
+    function openModal({ title, content, actions = [], wide = false, dismissable = true }) {
+      closeModal();
+      const backdrop = el("div", {
+        class: "modal-backdrop",
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": title
+      });
+      if (dismissable) {
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) closeModal();
+        });
+      }
+      const panel = el("div", { class: wide ? "modal-panel wide" : "modal-panel" }, [
+        el("h2", { class: "modal-title", text: title }),
+        el("div", { class: "modal-body" }, Array.isArray(content) ? content : [content])
+      ]);
+      if (actions.length) {
+        panel.appendChild(el("div", { class: "modal-actions" }, actions));
+      }
+      backdrop.appendChild(panel);
+      document.getElementById("modalRoot").appendChild(backdrop);
+      activeModalEl = backdrop;
+      const firstFocusable = panel.querySelector("button, input, textarea, a");
+      if (firstFocusable) firstFocusable.focus();
+      return backdrop;
+    }
+
+    function openAgeTermsModal(onAccepted) {
+      const c1 = el("input", { type: "checkbox", id: "ageChk1" });
+      const c2 = el("input", { type: "checkbox", id: "ageChk2" });
+      const proceedBtn = el("button", {
+        type: "button",
+        class: "btn btn-primary",
+        disabled: true,
+        text: t("confirmContinue"),
+        onClick: () => {
+          if (!c1.checked || !c2.checked) return;
+          lsSet(STORAGE_KEYS.ageAccepted, true);
+          closeModal();
+          onAccepted();
+        }
+      });
+      const sync = () => { proceedBtn.disabled = !(c1.checked && c2.checked); };
+      c1.addEventListener("change", sync);
+      c2.addEventListener("change", sync);
+
+      openModal({
+        title: t("ageModalTitle"),
+        content: [
+          el("p", { text: t("ageModalLead") }),
+          el("label", { class: "radio-card", for: "ageChk1" }, [c1, el("span", { text: t("ageCheck1") })]),
+          el("label", { class: "radio-card", for: "ageChk2" }, [c2, el("span", { text: t("ageCheck2") })]),
+          el("p", { class: "helper" }, [
+            el("a", { href: "#/terms", onClick: () => closeModal(), text: t("navTerms") }),
+            " · ",
+            el("a", { href: "#/privacy", onClick: () => closeModal(), text: t("navPrivacy") })
+          ])
+        ],
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("cancel"), onClick: closeModal }),
+          proceedBtn
+        ]
+      });
+    }
+
+    function openQuickCheckModal(onPassed) {
+      const items = [
+        {
+          id: "coffee",
+          label: t("qcCoffee"),
+          icon: svgEl("0 0 24 24", [
+            { d: "M17 8h1a4 4 0 1 1 0 8h-1" },
+            { d: "M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" },
+            { d: "M6 2v3M10 2v3M14 2v3" }
+          ])
+        },
+        {
+          id: "book",
+          label: t("qcBook"),
+          icon: svgEl("0 0 24 24", [
+            { d: "M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" }
+          ])
+        },
+        {
+          id: "chat",
+          label: t("qcChat"),
+          icon: svgEl("0 0 24 24", [
+            { d: "M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" }
+          ])
+        },
+        {
+          id: "star",
+          label: t("qcStar"),
+          icon: svgEl("0 0 24 24", [
+            { d: "M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" }
+          ])
+        }
+      ];
+      // Shuffle options each time
+      for (let i = items.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [items[i], items[j]] = [items[j], items[i]];
+      }
+      const target = items[Math.floor(Math.random() * items.length)];
+      const errNote = el("p", { class: "helper", style: "color:var(--danger);min-height:18px;font-weight:700" });
+
+      const grid = el("div", { class: "check-grid" }, items.map((item) =>
+        el("button", {
+          type: "button",
+          class: "check-tile",
+          onClick: () => {
+            if (item.id === target.id) {
+              closeModal();
+              onPassed();
+            } else {
+              errNote.textContent = t("quickCheckWrong");
+            }
+          }
+        }, [item.icon, el("span", { text: item.label })])
+      ));
+
+      openModal({
+        title: t("quickCheckTitle"),
+        content: [
+          el("p", { text: t("quickCheckSub", { item: target.label }) }),
+          grid,
+          errNote
+        ],
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("cancel"), onClick: closeModal })
+        ]
+      });
+    }
+
+    function openLeaveConfirmModal() {
+      openModal({
+        title: t("leaveConfirmTitle"),
+        content: el("p", { text: t("leaveConfirmBody") }),
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("cancel"), onClick: closeModal }),
+          el("button", {
+            type: "button",
+            class: "btn btn-danger-solid",
+            text: t("leave"),
+            onClick: () => { closeModal(); leaveCurrentChat(false); }
+          })
+        ]
+      });
+    }
+
+    function openBlockConfirmModal() {
+      openModal({
+        title: t("blockConfirmTitle"),
+        content: el("p", { text: t("blockConfirmBody") }),
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("cancel"), onClick: closeModal }),
+          el("button", {
+            type: "button",
+            class: "btn btn-danger-solid",
+            text: t("blockConfirmBtn"),
+            onClick: () => { closeModal(); blockCurrentPeer(); }
+          })
+        ]
+      });
+    }
+
+    function openReportModal() {
+      const options = [
+        { val: "spam", label: t("reasonSpam") },
+        { val: "bot", label: t("reasonBot") },
+        { val: "abuse", label: t("reasonAbuse") },
+        { val: "underage", label: t("reasonUnderage") }
+      ];
+      let selected = "abuse";
+      const list = el("div", { class: "radio-list" }, options.map((opt) => {
+        const radio = el("input", {
+          type: "radio",
+          name: "reportReason",
+          value: opt.val,
+          checked: opt.val === selected,
+          onChange: () => { selected = opt.val; }
+        });
+        return el("label", { class: "radio-card" }, [radio, el("span", { text: opt.label })]);
+      }));
+      openModal({
+        title: t("reportTitle"),
+        content: [el("p", { text: t("reportSub") }), list],
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("cancel"), onClick: closeModal }),
+          el("button", {
+            type: "button",
+            class: "btn btn-danger-solid",
+            text: t("reportSubmit"),
+            onClick: () => { closeModal(); submitReportAndNext(selected); }
+          })
+        ]
+      });
+    }
+
+    function openWarningModal(warning) {
+      openModal({
+        title: t("warnTitle"),
+        dismissable: false,
+        content: [
+          el("p", { text: t("warnSub") }),
+          el("div", { class: "callout danger", text: warning.text })
+        ],
+        actions: [
+          el("button", {
+            type: "button",
+            class: "btn btn-primary",
+            text: t("warnAck"),
+            onClick: async () => {
+              closeModal();
+              try {
+                await update(ref(db, `warnings/${state.uid}/${warning.id}`), { acknowledged: true });
+                showToast(t("warnAckDone"));
+              } catch (err) {
+                handleFirebaseError(err);
+              }
+            }
+          })
+        ]
+      });
+    }
+
+    function openCrisisModal() {
+      // Note: Owner must re-verify CRISIS_NUMBERS before public launch.
+      openModal({
+        title: t("crisisTitle"),
+        dismissable: false,
+        content: [
+          el("p", { text: t("crisisLead") }),
+          el("div", { class: "callout info" }, [
+            el("div", { class: "helpline-row" }, [
+              el("a", {
+                class: "btn btn-danger-solid btn-block",
+                href: `tel:${CRISIS_NUMBERS.emergency}`,
+                text: t("crisisCall999")
+              }),
+              el("a", {
+                class: "btn btn-primary btn-block",
+                href: `tel:${CRISIS_NUMBERS.kaanPeteRoiTel}`,
+                text: t("crisisCallKpr")
+              }),
+              el("a", {
+                class: "btn btn-secondary btn-block",
+                href: CRISIS_NUMBERS.kaanPeteRoiUrl,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                text: t("crisisVisitKpr")
+              })
+            ])
+          ]),
+          el("p", { text: t("crisisTrust") }),
+          el("p", { class: "helper", text: t("crisisNote") })
+        ],
+        actions: [
+          el("button", {
+            type: "button",
+            class: "btn btn-secondary",
+            text: t("crisisKeep"),
+            onClick: closeModal
+          }),
+          el("button", {
+            type: "button",
+            class: "btn btn-danger-solid",
+            text: t("crisisEnd"),
+            onClick: () => { closeModal(); leaveCurrentChat(false); }
+          })
+        ]
+      });
+    }
+
+    function openIncomingPingModal(fromUid, ts) {
+      openModal({
+        title: t("pingModalTitle"),
+        content: el("p", { text: t("pingModalBody", { name: displayFriendName(fromUid) }) }),
+        actions: [
+          el("button", {
+            type: "button",
+            class: "btn btn-secondary",
+            text: t("pingNotNow"),
+            onClick: () => {
+              state.ignoredPings.add(`${fromUid}_${ts}`);
+              remove(ref(db, `pings/${state.uid}/${fromUid}`)).catch(() => {});
+              closeModal();
+              updateHeaderChrome();
+            }
+          }),
+          el("button", {
+            type: "button",
+            class: "btn btn-primary",
+            text: t("pingSwitch"),
+            onClick: () => {
+              closeModal();
+              startFriendChat(fromUid, ts);
+            }
+          })
+        ]
+      });
+    }
+
+    function openTextPromptModal(title, defaultVal, onSubmit) {
+      const inp = el("textarea", { class: "textarea", value: defaultVal });
+      inp.value = defaultVal;
+      openModal({
+        title,
+        content: [inp],
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("cancel"), onClick: closeModal }),
+          el("button", {
+            type: "button",
+            class: "btn btn-primary",
+            text: t("ok"),
+            onClick: () => {
+              const v = inp.value.trim();
+              closeModal();
+              onSubmit(v);
+            }
+          })
+        ]
+      });
+    }
+
+    function openSavedInfoModal() {
+      openModal({
+        title: t("savedInfoTitle"),
+        content: el("p", { text: t("savedInfoBody") }),
+        actions: [
+          el("button", { type: "button", class: "btn btn-primary", text: t("ok"), onClick: closeModal })
+        ]
+      });
+    }
+
+    function openSavedChatsModal() {
+      purgeExpiredSavedChats();
+      const renderSavedBody = () => {
+        const list = purgeExpiredSavedChats();
+        const quota = getSavedQuotaCount();
+        const nodes = [
+          el("div", { class: "chat-substrip" }, [
+            el("span", { class: "tag", text: t("savedQuota", { n: quota }) }),
+            el("div", { class: "chip-row" }, [
+              el("button", { type: "button", class: "btn btn-ghost btn-sm", text: t("savedIntroBtn"), onClick: openSavedInfoModal }),
+              list.length > 0 ? el("button", {
+                type: "button",
+                class: "btn btn-danger btn-sm",
+                text: t("deleteAll"),
+                onClick: () => {
+                  lsSet(STORAGE_KEYS.savedChats, []);
+                  openSavedChatsModal();
+                }
+              }) : null
+            ])
+          ])
+        ];
+        if (!list.length) {
+          nodes.push(el("p", { class: "card-soft", text: t("savedEmpty") }));
+        } else {
+          const now = Date.now();
+          for (const item of list) {
+            const hrsLeft = Math.max(1, Math.ceil((APP_LIMITS.SAVED_TTL_MS - (now - item.savedAt)) / 3600000));
+            const preview = (item.messages || []).slice(0, 120).map((m) =>
+              el("div", { class: "tr-line" }, [
+                el("div", { class: "tr-meta", text: `${m.who === "me" ? "You" : "Stranger"} · ${formatTime(m.ts)}` }),
+                el("div", { text: m.text })
+              ])
+            );
+            nodes.push(el("div", { class: "card-soft", style: "margin-bottom:10px" }, [
+              el("div", { class: "chat-substrip" }, [
+                el("div", null, [
+                  el("strong", { text: `${item.label || "Chat"} · ${formatDate(item.savedAt)}` }),
+                  el("div", { class: "helper", text: t("expiresIn", { h: hrsLeft }) })
+                ]),
+                el("div", { class: "chip-row" }, [
+                  el("button", {
+                    type: "button",
+                    class: "btn btn-secondary btn-sm",
+                    text: t("copyText"),
+                    onClick: async () => {
+                      const plain = (item.messages || []).map((m) => `[${m.who === "me" ? "You" : "Stranger"}] ${m.text}`).join("\n");
+                      try {
+                        await navigator.clipboard.writeText(plain);
+                        showToast(t("copiedToast"));
+                      } catch (_) {}
+                    }
+                  }),
+                  el("button", {
+                    type: "button",
+                    class: "btn btn-danger btn-sm",
+                    text: t("deleteOne"),
+                    onClick: () => {
+                      const next = purgeExpiredSavedChats().filter((x) => x.id !== item.id);
+                      lsSet(STORAGE_KEYS.savedChats, next);
+                      openSavedChatsModal();
+                    }
+                  })
+                ])
+              ]),
+              el("div", { class: "transcript-box", style: "max-height:170px" }, preview)
+            ]));
+          }
+        }
+        return nodes;
+      };
+      openModal({
+        title: t("savedTitle"),
+        wide: true,
+        content: renderSavedBody(),
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("close"), onClick: closeModal })
+        ]
+      });
+    }
+
+    async function openFriendsModal() {
+      const friendIds = Object.keys(state.friends || {}).filter((k) => state.friends[k] === true);
+      const nicks = getFriendNicknames();
+      const body = [
+        el("p", { class: "helper", text: t("friendsHint") })
+      ];
+
+      if (!friendIds.length) {
+        body.push(el("div", { class: "card-soft", text: t("friendsEmpty") }));
+      } else {
+        for (const fUid of friendIds) {
+          const nickInp = el("input", {
+            type: "text",
+            class: "input",
+            style: "max-width:170px;padding:7px 10px;font-size:0.85rem",
+            placeholder: t("nicknamePlaceholder"),
+            value: nicks[fUid] || "",
+            maxlength: "40",
+            "aria-label": t("nicknamePlaceholder")
+          });
+          nickInp.value = nicks[fUid] || "";
+
+          body.push(el("div", { class: "list-item" }, [
+            el("div", null, [
+              el("strong", { text: displayFriendName(fUid) }),
+              el("div", { class: "helper", text: `ID: ${fUid.slice(0, 10)}…` })
+            ]),
+            el("div", { class: "chip-row" }, [
+              nickInp,
+              el("button", {
+                type: "button",
+                class: "btn btn-secondary btn-sm",
+                text: t("saveNick"),
+                onClick: () => {
+                  setFriendNickname(fUid, nickInp.value);
+                  openFriendsModal();
+                }
+              }),
+              el("button", {
+                type: "button",
+                class: "btn btn-primary btn-sm",
+                text: t("chatNow"),
+                onClick: () => {
+                  sendFriendPing(fUid);
+                }
+              }),
+              el("button", {
+                type: "button",
+                class: "btn btn-danger btn-sm",
+                text: t("removeFriend"),
+                onClick: async () => {
+                  await removeFriendRecord(fUid);
+                  openFriendsModal();
+                }
+              })
+            ])
+          ]));
+        }
+      }
+
+      // Recovery code section
+      const codeArea = el("div", { class: "card-soft", style: "margin-top:14px" }, [
+        el("strong", { text: t("codeSectionTitle") }),
+        el("p", { class: "helper", text: t("codeSectionBody") }),
+        state.publicId ? el("p", { class: "helper", text: `${t("codeAlreadyLinked")} (${state.publicId.slice(0, 8)}…)` }) : null
+      ]);
+      const codeOut = el("div", { style: "margin-top:10px" });
+
+      const showBtn = el("button", {
+        type: "button",
+        class: "btn btn-secondary btn-sm",
+        text: t("showMyCode"),
+        onClick: async () => {
+          const code = await ensureRecoveryCode();
+          if (!code) return;
+          clearEl(codeOut);
+          codeOut.appendChild(el("div", { class: "callout danger", text: t("codeWarning") }));
+          codeOut.appendChild(el("div", { class: "code-box", text: code }));
+          codeOut.appendChild(el("button", {
+            type: "button",
+            class: "btn btn-primary btn-sm",
+            style: "margin-top:8px",
+            text: t("copyCode"),
+            onClick: async () => {
+              try {
+                await navigator.clipboard.writeText(code);
+                showToast(t("copiedToast"));
+              } catch (_) {}
+            }
+          }));
+        }
+      });
+
+      const restoreToggleBtn = el("button", {
+        type: "button",
+        class: "btn btn-ghost btn-sm",
+        text: t("haveACode"),
+        onClick: () => {
+          clearEl(codeOut);
+          const inp = el("input", {
+            type: "text",
+            class: "input",
+            placeholder: t("restorePlaceholder"),
+            autocomplete: "off",
+            spellcheck: "false"
+          });
+          const statusMsg = el("p", { class: "helper" });
+          codeOut.appendChild(el("div", { class: "field" }, [
+            el("label", { text: t("restoreTitle") }),
+            inp
+          ]));
+          codeOut.appendChild(el("button", {
+            type: "button",
+            class: "btn btn-primary btn-sm",
+            text: t("restoreBtn"),
+            onClick: async () => {
+              const res = await restoreWithRecoveryCode(inp.value);
+              statusMsg.textContent = res.msg;
+              statusMsg.style.color = res.ok ? "var(--sky)" : "var(--danger)";
+              showToast(res.msg, !res.ok);
+            }
+          }));
+          codeOut.appendChild(statusMsg);
+        }
+      });
+
+      codeArea.appendChild(el("div", { class: "chip-row" }, [showBtn, restoreToggleBtn]));
+      codeArea.appendChild(codeOut);
+      body.push(codeArea);
+
+      openModal({
+        title: t("friendsTitle"),
+        wide: true,
+        content: body,
+        actions: [
+          el("button", { type: "button", class: "btn btn-secondary", text: t("close"), onClick: closeModal })
+        ]
+      });
+    }
+
+    // =========================================================================
+    // 18. HEADER / FOOTER CHROME
+    // =========================================================================
+    function updateHeaderChrome() {
+      document.documentElement.lang = state.lang;
+      document.documentElement.dataset.theme = state.theme;
+
+      const skip = document.getElementById("skipLink");
+      if (skip) skip.textContent = t("skip");
+
+      const fLabel = document.getElementById("friendsNavLabel");
+      if (fLabel) fLabel.textContent = t("friends");
+
+      const sBtn = document.getElementById("savedNavBtn");
+      if (sBtn) sBtn.textContent = t("saved");
+
+      const lBtn = document.getElementById("langToggle");
+      if (lBtn) lBtn.textContent = t("langSwitch");
+
+      const tBtn = document.getElementById("themeToggle");
+      if (tBtn) {
+        tBtn.textContent = state.theme === "dark" ? "☀" : "☾";
+        tBtn.setAttribute("aria-label", t("themeLabel"));
+      }
+
+      const pingCount = Object.keys(state.pings || {}).length;
+      const badge = document.getElementById("pingBadge");
+      if (badge) {
+        badge.hidden = pingCount === 0;
+        badge.textContent = String(pingCount);
+      }
+
+      const adminBadge = document.getElementById("adminBadge");
+      if (adminBadge) adminBadge.hidden = !state.isAdmin;
+
+      const fCopy = document.getElementById("footerCopy");
+      if (fCopy) fCopy.textContent = t("footerCopy");
+
+      const fLinks = document.getElementById("footerLinks");
+      if (fLinks) {
+        clearEl(fLinks);
+        const nav = [
+          ["#/help", t("navHelp")],
+          ["#/feedback", t("navFeedback")],
+          ["#/updates", t("navUpdates")],
+          ["#/terms", t("navTerms")],
+          ["#/privacy", t("navPrivacy")],
+          ["#/admin", t("navAdmin")]
+        ];
+        for (const [href, label] of nav) {
+          fLinks.appendChild(el("a", { href, text: label }));
+        }
+      }
+    }
+
+    // =========================================================================
+    // 19. INCREMENTAL CHAT DOM UPDATES (auto-scroll, aria-live, plain text)
+    // =========================================================================
+    function createMsgNode(msg) {
+      const isMe = msg.from === state.uid;
+      return el("div", { class: `msg-row ${isMe ? "me" : "peer"}` }, [
+        el("div", { class: "msg-bubble", text: msg.text }), // plain text only — links never auto-linked
+        el("div", { class: "msg-meta", text: `${isMe ? "You" : (state.isFriendChat ? t("statusConnectedFriend") : t("statusConnected"))} · ${formatTime(msg.ts)}` })
+      ]);
+    }
+
+    function appendSingleMessageNode(msg) {
+      const box = document.getElementById("chatMessagesBox");
+      if (!box) return;
+      const empty = box.querySelector(".chat-empty-state");
+      if (empty) empty.remove();
+      box.appendChild(createMsgNode(msg));
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function updateTypingBar() {
+      const bar = document.getElementById("typingBar");
+      if (!bar) return;
+      clearEl(bar);
+      if (state.peerTyping && state.mode === "connected") {
+        bar.appendChild(el("span", { text: t("typing") }));
+        bar.appendChild(el("span", { class: "typing-dots", "aria-hidden": "true" }, [el("i"), el("i"), el("i")]));
+      }
+    }
+
+    function updateKeepButtonUI() {
+      const btn = document.getElementById("keepFriendBtn");
+      if (!btn) return;
+      if (state.isFriendChat) {
+        btn.hidden = true;
+        return;
+      }
+      if (state.myKeep && state.peerKeep) {
+        btn.disabled = true;
+        btn.textContent = "★ " + t("friends");
+      } else if (state.myKeep) {
+        btn.disabled = true;
+        btn.textContent = t("keptSent");
+      } else {
+        btn.disabled = state.mode !== "connected";
+        btn.textContent = t("keepFriend");
+      }
+    }
+
+    function renderChatEndedState() {
+      render();
+    }
+
+    // =========================================================================
+    // 20. ROUTE VIEWS
+    // =========================================================================
+    function renderLanding() {
+      return el("div", null, [
+        el("section", { class: "hero" }, [
+          el("div", { class: "hero-eyebrow", text: t("heroEyebrow") }),
+          el("h1", { class: "hero-title" }, [
+            t("heroTitleA"),
+            el("span", { class: "accent", text: t("heroTitleB") })
+          ]),
+          el("p", { class: "hero-sub", text: t("heroSub") }),
+          el("div", { class: "hero-cta-row" }, [
+            el("button", {
+              type: "button",
+              class: "btn btn-primary btn-lg",
+              text: t("startChatting"),
+              onClick: requestStartMatch
+            }),
+            el("a", {
+              href: "#/terms#rules",
+              class: "btn btn-secondary btn-lg",
+              text: t("readRules")
+            })
+          ]),
+          el("div", { class: "age-notice" }, [
+            el("span", { class: "age-badge", text: t("ageBadge") }),
+            el("span", { text: t("ageNotice") })
+          ])
+        ]),
+        el("section", { class: "trust-grid", "aria-label": "Privacy guarantees" }, [
+          el("div", { class: "trust-card" }, [
+            el("div", { class: "trust-icon", text: "01" }),
+            el("h3", { text: t("trust1Title") }),
+            el("p", { text: t("trust1Body") })
+          ]),
+          el("div", { class: "trust-card" }, [
+            el("div", { class: "trust-icon", text: "02" }),
+            el("h3", { text: t("trust2Title") }),
+            el("p", { text: t("trust2Body") })
+          ]),
+          el("div", { class: "trust-card" }, [
+            el("div", { class: "trust-icon", text: "03" }),
+            el("h3", { text: t("trust3Title") }),
+            el("p", { text: t("trust3Body") })
+          ])
+        ]),
+        el("section", { class: "campus-preview" }, [
+          el("div", null, [
+            el("h2", { style: "margin:0 0 8px;font-size:1.35rem", text: t("previewTitle") }),
+            el("p", { style: "margin:0 0 14px;color:var(--text-muted)", text: t("previewDesc") }),
+            el("button", { type: "button", class: "btn btn-secondary btn-sm", text: t("saved"), onClick: openSavedChatsModal })
+          ]),
+          el("div", { class: "mock-chat", "aria-hidden": "true" }, [
+            el("div", { class: "mock-bubble peer", text: t("mock1") }),
+            el("div", { class: "mock-bubble me", text: t("mock2") }),
+            el("div", { class: "mock-bubble peer", text: t("mock3") })
+          ])
+        ])
+      ]);
+    }
+
+    function renderBanScreen() {
+      const untilText = state.ban.until === "permanent"
+        ? t("banPermanent")
+        : formatDate(Number(state.ban.until));
+      return el("section", { class: "card", style: "max-width:560px;margin:28px auto;text-align:center" }, [
+        el("span", { class: "tag danger", text: "SUSPENDED" }),
+        el("h1", { style: "margin:12px 0 6px", text: t("bannedTitle") }),
+        el("p", { style: "color:var(--text-muted)", text: t("bannedSub") }),
+        el("div", { class: "callout danger", style: "text-align:left" }, [
+          el("p", { style: "margin:0 0 6px" }, [el("strong", { text: t("banReasonLabel") + " " }), state.ban.reason || t("banDefaultReason")]),
+          el("p", { style: "margin:0" }, [el("strong", { text: t("banUntilLabel") + " " }), untilText])
+        ]),
+        el("a", { href: "#/terms", class: "btn btn-secondary", text: t("navTerms") })
+      ]);
+    }
+
+    function renderChat() {
+      if (state.ban) return renderBanScreen();
+
+      let dotClass = "status-dot";
+      let statusLabel = t("statusIdle");
+      let statusSub = t("statusIdleSub");
+      if (state.mode === "searching") {
+        dotClass += " searching";
+        statusLabel = t("statusSearching");
+        statusSub = t("statusSearchingSub");
+      } else if (state.mode === "connected") {
+        if (state.isFriendChat) {
+          dotClass += " friend";
+          statusLabel = state.peerUid ? displayFriendName(state.peerUid) : t("statusConnectedFriend");
+        } else {
+          statusLabel = t("statusConnected");
+        }
+        statusSub = t("statusConnectedSub");
+      } else if (state.mode === "ended") {
+        dotClass += " offline";
+        statusLabel = state.endReason === "friend_left" ? t("statusFriendEnded") : t("statusEnded");
+        statusSub = t("statusEndedSub");
+      }
+
+      const topActions = [];
+      if (state.mode === "connected") {
+        if (!state.isFriendChat) {
+          topActions.push(el("button", {
+            type: "button",
+            id: "keepFriendBtn",
+            class: "btn btn-secondary btn-sm",
+            text: state.myKeep ? t("keptSent") : t("keepFriend"),
+            disabled: state.myKeep,
+            onClick: keepCurrentPeerAsFriend
+          }));
+        }
+        topActions.push(el("button", {
+          type: "button",
+          class: "btn btn-secondary btn-sm",
+          text: t("saveChat"),
+          onClick: saveCurrentChatLocally
+        }));
+        topActions.push(el("button", {
+          type: "button",
+          class: "btn btn-secondary btn-sm",
+          text: t("report"),
+          onClick: openReportModal
+        }));
+        topActions.push(el("button", {
+          type: "button",
+          class: "btn btn-danger btn-sm",
+          text: t("block"),
+          onClick: openBlockConfirmModal
+        }));
+        topActions.push(el("button", {
+          type: "button",
+          class: "btn btn-danger-solid btn-sm",
+          text: t("leave"),
+          onClick: openLeaveConfirmModal
+        }));
+      } else if (state.mode === "ended" && state.messages.length > 0) {
+        topActions.push(el("button", {
+          type: "button",
+          class: "btn btn-secondary btn-sm",
+          text: t("saveChat"),
+          onClick: saveCurrentChatLocally
+        }));
+      }
+
+      const msgBox = el("div", {
+        class: "chat-messages",
+        id: "chatMessagesBox",
+        role: "log",
+        "aria-live": "polite",
+        "aria-relevant": "additions"
+      });
+
+      if (state.mode === "searching") {
+        msgBox.appendChild(el("div", { class: "chat-empty-state" }, [
+          el("div", { class: "radar-wrap", "aria-hidden": "true" }, [
+            el("div", { class: "radar-ring" }),
+            el("div", { class: "radar-ring" }),
+            el("div", { class: "radar-ring" }),
+            el("div", { class: "radar-core", text: "S" })
+          ]),
+          el("strong", { text: t("statusSearching") }),
+          el("p", { class: "helper", text: t("searchingHint") }),
+          el("button", { type: "button", class: "btn btn-secondary", text: t("cancelSearch"), onClick: cancelSearch })
+        ]));
+      } else if (state.mode === "idle") {
+        msgBox.appendChild(el("div", { class: "chat-empty-state" }, [
+          el("strong", { text: t("statusIdle") }),
+          el("p", { class: "helper", text: t("ageNotice") }),
+          el("button", { type: "button", class: "btn btn-primary btn-lg", text: t("startFind"), onClick: requestStartMatch })
+        ]));
+      } else {
+        if (!state.messages.length && state.mode === "connected") {
+          msgBox.appendChild(el("div", { class: "sys-note", text: state.isFriendChat ? t("statusConnectedFriend") : t("statusConnectedSub") }));
+        }
+        for (const msg of state.messages) msgBox.appendChild(createMsgNode(msg));
+        if (state.myKeep && state.peerKeep) {
+          msgBox.appendChild(el("div", { class: "sys-note friend-keep", text: t("keptMutual") }));
+        }
+        setTimeout(() => { msgBox.scrollTop = msgBox.scrollHeight; }, 0);
+      }
+
+      const shell = el("section", { class: "chat-shell" }, [
+        el("div", { class: "chat-topbar" }, [
+          el("div", { class: "chat-status" }, [
+            el("span", { class: dotClass, "aria-hidden": "true" }),
+            el("div", { style: "min-width:0" }, [
+              el("div", { class: "status-title", text: statusLabel }),
+              el("div", { class: "status-sub", text: statusSub })
+            ])
+          ]),
+          el("div", { class: "chat-actions" }, topActions)
+        ]),
+        msgBox,
+        el("div", { class: "typing-bar", id: "typingBar", "aria-live": "polite" })
+      ]);
+
+      if (state.mode === "ended") {
+        const endMsg = state.endReason === "reported"
+          ? t("reportSubmittedTitle")
+          : state.endReason === "you_left"
+            ? t("youLeftTitle")
+            : t("strangerLeftTitle");
+        shell.appendChild(el("div", { class: "ended-banner" }, [
+          el("strong", { text: endMsg }),
+          el("button", { type: "button", class: "btn btn-primary btn-sm", text: t("findNew"), onClick: requestStartMatch })
+        ]));
+      }
+
+      if (state.mode === "connected") {
+        const counter = el("span", { id: "charCounter", text: `0 / ${APP_LIMITS.MAX_MSG_LEN}` });
+        const input = el("textarea", {
+          id: "msgInput",
+          class: "composer-input",
+          rows: "1",
+          maxlength: String(APP_LIMITS.MAX_MSG_LEN),
+          placeholder: t("msgPlaceholder"),
+          "aria-label": t("msgPlaceholder")
+        });
+        const sendBtn = el("button", {
+          type: "button",
+          class: "btn btn-primary",
+          text: t("send")
+        });
+
+        const doSend = async () => {
+          const val = input.value;
+          if (!val.trim()) return;
+          sendBtn.disabled = true;
+          const ok = await sendChatMessage(val);
+          sendBtn.disabled = false;
+          if (ok) {
+            input.value = "";
+            input.style.height = "auto";
+            counter.textContent = `0 / ${APP_LIMITS.MAX_MSG_LEN}`;
+            counter.className = "";
+            input.focus();
+          }
+        };
+
+        input.addEventListener("input", () => {
+          const len = input.value.length;
+          counter.textContent = `${len} / ${APP_LIMITS.MAX_MSG_LEN}`;
+          counter.className = len >= APP_LIMITS.MAX_MSG_LEN ? "char-limit" : len >= 850 ? "char-warn" : "";
+          input.style.height = "auto";
+          input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+          if (len > 0) notifyTyping();
+          else clearTypingNow();
+        });
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" && !e.shiftKey) {
+            e.preventDefault();
+            doSend();
+          }
+        });
+        sendBtn.addEventListener("click", doSend);
+
+        shell.appendChild(el("div", { class: "chat-composer" }, [
+          el("div", { class: "composer-row" }, [input, sendBtn]),
+          el("div", { class: "composer-foot" }, [
+            el("span", { text: "Bangla / English · Plain text only" }),
+            counter
+          ])
+        ]));
+      }
+
+      return el("div", null, [
+        el("div", { class: "chat-substrip" }, [
+          el("a", { href: "#/", class: "btn btn-ghost btn-sm", text: "← SUST Strangers" }),
+          el("button", { type: "button", class: "btn btn-secondary btn-sm", text: t("saved"), onClick: openSavedChatsModal })
+        ]),
+        shell
+      ]);
+    }
+
+    function renderHelp() {
+      return el("article", { class: "card prose" }, [
+        el("div", { class: "page-header" }, [
+          el("h1", { text: t("helpTitle") }),
+          el("p", { text: "Quick answers to staying safe and using SUST Strangers smoothly." })
+        ]),
+        el("h2", { text: "How matching works" }),
+        el("p", { text: "Tap Start chatting, confirm you are 18+, pass the quick human check, and we place you in a live waiting queue. Two browsers never grab the same waiter because claims are create-only inside Firebase security rules." }),
+        el("h2", { text: "Blocking, reporting & friends" }),
+        el("ul", null, [
+          el("li", null, [el("strong", { text: "Leave: " }), "Ends the current chat. Once both people leave, messages are deleted."]),
+          el("li", null, [el("strong", { text: "Block: " }), "Permanently stops you from ever matching with that anonymous ID again."]),
+          el("li", null, [el("strong", { text: "Report & next: " }), "Freezes the exact chat transcript so human moderators can review it and skips straight to a new partner."]),
+          el("li", null, [el("strong", { text: "Keep as friend: " }), "Works only when BOTH sides tap it. Nicknames are saved strictly inside your browser."]),
+          el("li", null, [el("strong", { text: "Recovery code: " }), "A 128-bit secret code lets you prove ownership of your friend profile if you change browsers. Keep it safe and never share it."])
+        ]),
+        el("h2", { text: "Safety & crisis support (Bangladesh)" }),
+        el("div", { class: "callout info" }, [
+          el("p", { style: "margin:0 0 8px", text: "If you or someone you know feels overwhelmed or unsafe, please reach out right now:" }),
+          el("div", { class: "helpline-row" }, [
+            el("a", { class: "btn btn-danger-solid btn-sm", href: `tel:${CRISIS_NUMBERS.emergency}`, text: "Emergency: 999" }),
+            el("a", { class: "btn btn-primary btn-sm", href: `tel:${CRISIS_NUMBERS.kaanPeteRoiTel}`, text: `Kaan Pete Roi: ${CRISIS_NUMBERS.kaanPeteRoiDisplay}` }),
+            el("a", { class: "btn btn-secondary btn-sm", href: CRISIS_NUMBERS.kaanPeteRoiUrl, target: "_blank", rel: "noopener noreferrer", text: "kaanpeteroi.org" })
+          ])
+        ]),
+        el("h2", { text: "Staying safe online" }),
+        el("p", { text: "Never share passwords, OTPs, financial details, home addresses, or intimate personal info with strangers. Links sent inside chats are intentionally displayed as plain text to reduce phishing risks." })
+      ]);
+    }
+
+    function renderFeedback() {
+      const msgArea = el("textarea", {
+        class: "textarea",
+        id: "fbMsg",
+        maxlength: String(APP_LIMITS.MAX_FEEDBACK_LEN),
+        placeholder: t("fbMsgPlaceholder"),
+        required: true
+      });
+      const contactInp = el("input", {
+        type: "text",
+        class: "input",
+        id: "fbContact",
+        maxlength: String(APP_LIMITS.MAX_CONTACT_LEN),
+        placeholder: "optional@example.com"
+      });
+      const counter = el("span", { class: "helper", text: `0 / ${APP_LIMITS.MAX_FEEDBACK_LEN}` });
+      msgArea.addEventListener("input", () => { counter.textContent = `${msgArea.value.length} / ${APP_LIMITS.MAX_FEEDBACK_LEN}`; });
+
+      const form = el("form", {
+        onSubmit: async (e) => {
+          e.preventDefault();
+          const btn = form.querySelector("button[type='submit']");
+          btn.disabled = true;
+          const ok = await submitFeedback(msgArea.value, contactInp.value);
+          btn.disabled = false;
+          if (ok) {
+            msgArea.value = "";
+            contactInp.value = "";
+            counter.textContent = `0 / ${APP_LIMITS.MAX_FEEDBACK_LEN}`;
+          }
+        }
+      }, [
+        el("div", { class: "field" }, [
+          el("label", { for: "fbMsg", text: t("fbMsgLabel") }),
+          msgArea,
+          counter
+        ]),
+        el("div", { class: "field" }, [
+          el("label", { for: "fbContact", text: t("fbContactLabel") }),
+          contactInp
+        ]),
+        el("button", { type: "submit", class: "btn btn-primary", text: t("fbSubmit") })
+      ]);
+
+      return el("article", { class: "card", style: "max-width:680px;margin:0 auto" }, [
+        el("div", { class: "page-header" }, [
+          el("h1", { text: t("feedbackTitle") }),
+          el("p", { text: "Feedback is readable ONLY by site moderators listed in admins/." })
+        ]),
+        form
+      ]);
+    }
+
+    function renderUpdates() {
+      const items = [
+        { date: "v1.0 — Launch Release", note: "Anonymous 1-to-1 text chat in Bangla & English with Firebase Realtime Database, race-safe claims matching, App Check hooks, and strict Content Security Policy." },
+        { date: "Safety & Moderation", note: "Added atomic report-freezing (evidence read straight from frozen chat), 4-reason reporting, moderator dashboard (/admin), warnings, and timed or permanent bans." },
+        { date: "Friends & Local Storage", note: "Mutual Keep as friend flow, local-only nicknames, friend chat pings, 128-bit Web Crypto recovery code identity, and 24-hour auto-purging local saved chats (max 5/day)." },
+        { date: "Care & Accessibility", note: "Client-side self-harm keyword support modal with Bangladesh emergency (999) and Kaan Pete Roi helpline links, dark/light mode, aria-live announcements, and mobile-first layout down to 320px." }
+      ];
+      return el("article", { class: "card prose" }, [
+        el("div", { class: "page-header" }, [
+          el("h1", { text: t("updatesTitle") }),
+          el("p", { text: "What is new in SUST Strangers." })
+        ]),
+        ...items.map((x) => el("div", { class: "card-soft", style: "margin-bottom:10px" }, [
+          el("span", { class: "tag", text: x.date }),
+          el("p", { style: "margin:8px 0 0", text: x.note })
+        ]))
+      ]);
+    }
+
+    function renderTerms() {
+      return el("article", { class: "card prose" }, [
+        el("div", { class: "page-header" }, [
+          el("h1", { text: t("termsTitle") }),
+          el("p", { text: "By using SUST Strangers, you agree to keep this campus space safe and respectful." })
+        ]),
+        el("h2", { id: "rules", text: "Campus Community Rules" }),
+        el("ul", null, [
+          el("li", null, [el("strong", { text: "18+ only: " }), "You must be at least 18 years old to use SUST Strangers."]),
+          el("li", null, [el("strong", { text: "No harassment or abuse: " }), "Bullying, hate speech, threats, sexual harassment, or doxxing leads to immediate suspension."]),
+          el("li", null, [el("strong", { text: "No spam, scams, or bots: " }), "Automated clients, phishing links, promotional spam, or impersonation are prohibited."]),
+          el("li", null, [el("strong", { text: "No illegal or unsafe content: " }), "Anything involving minors, violence, or self-harm encouragement is strictly banned."])
+        ]),
+        el("h2", { text: "Enforcement" }),
+        el("p", { text: "When a chat is reported, moderators can review the frozen chat transcript and issue a warning, a 1-day ban, a 7-day ban, or a permanent ban on the anonymous ID. This service is provided \"as is\" on a best-effort volunteer basis." }),
+        el("h2", { text: "Independent student project" }),
+        el("p", { text: "SUST Strangers is an independent anonymous chat app designed for students. It is not an official administrative portal or emergency service." })
+      ]);
+    }
+
+    function renderPrivacy() {
+      return el("article", { class: "card prose" }, [
+        el("div", { class: "page-header" }, [
+          el("h1", { text: t("privacyTitle") }),
+          el("p", { text: "Plain, honest details about what we keep and what we delete." })
+        ]),
+        el("h2", { text: "What happens to your chats" }),
+        el("p", { text: "Chats are deleted when they end. Once both people leave a chat, the conversation node is erased from Realtime Database. On startup, the app also cleans up any orphaned unreported chats older than 24 hours from your own index." }),
+        el("h2", { text: "When a chat is kept" }),
+        el("p", { text: "A chat is kept only if reported, for moderator review. When someone submits a report, the database marks reported=true atomically so neither party can erase the evidence while human moderators inspect it. Moderators delete the reported chat after review." }),
+        el("h2", { id: "saved-chats", text: "Saved chats & local nicknames" }),
+        el("p", { text: "Saved chats stay in the user's browser (localStorage only — never sent to our database). You can save up to 5 chats per day, and every saved copy automatically expires and is purged after 24 hours whenever you open the app. Friend nicknames are also stored only in your browser." }),
+        el("h2", { text: "Anonymous IDs, bans & abuse prevention" }),
+        el("p", { text: "We use Firebase Anonymous Authentication so you never give us an email or phone number. A hashed anonymous ID is used for bans and recovery profile lookups so moderators can suspend abusive sessions without identifying you personally. Firebase App Check (reCAPTCHA v3) helps block automated bots." }),
+        el("h2", { text: "Crisis detection privacy" }),
+        el("p", { text: "Self-harm keyword checks run strictly on your own device before sending a message. Nothing detected by that helper is uploaded or reported to moderators." })
+      ]);
+    }
+
+    function renderAdmin() {
+      if (!state.isAdmin) {
+        const emailInp = el("input", { type: "email", class: "input", required: true, autocomplete: "username", placeholder: "admin@example.com" });
+        const passInp = el("input", { type: "password", class: "input", required: true, autocomplete: "current-password", placeholder: "••••••••" });
+        const form = el("form", {
+          onSubmit: (e) => {
+            e.preventDefault();
+            adminSignIn(emailInp.value, passInp.value);
+          }
+        }, [
+          el("div", { class: "field" }, [el("label", { text: t("adminEmail") }), emailInp]),
+          el("div", { class: "field" }, [el("label", { text: t("adminPass") }), passInp]),
+          state.adminError ? el("div", { class: "callout danger", text: state.adminError }) : null,
+          el("button", { type: "submit", class: "btn btn-primary btn-block", text: t("adminSignIn") })
+        ]);
+        return el("section", { class: "card", style: "max-width:440px;margin:20px auto" }, [
+          el("div", { class: "page-header" }, [
+            el("h1", { text: t("adminTitle") }),
+            el("p", { text: t("adminLoginSub") })
+          ]),
+          form
+        ]);
+      }
+
+      const stats = el("div", { class: "stat-grid" }, [
+        el("div", { class: "stat-card" }, [el("div", { class: "stat-label", text: t("adminOnline") }), el("div", { class: "stat-val", text: String(state.adminStats.online) })]),
+        el("div", { class: "stat-card" }, [el("div", { class: "stat-label", text: t("adminChatsToday") }), el("div", { class: "stat-val", text: String(state.adminStats.chatsToday) })]),
+        el("div", { class: "stat-card" }, [el("div", { class: "stat-label", text: t("adminOpenReports") }), el("div", { class: "stat-val", text: String(state.adminReports.length) })]),
+        el("div", { class: "stat-card" }, [el("div", { class: "stat-label", text: t("adminFeedbackCount") }), el("div", { class: "stat-val", text: String(state.adminFeedback.length) })])
+      ]);
+
+      const repCards = state.adminReports.length
+        ? state.adminReports.map((r) => el("div", { class: "report-card" }, [
+            el("div", { class: "report-head" }, [
+              el("div", { class: "chip-row" }, [
+                el("span", { class: "tag danger", text: String(r.reason || "report").toUpperCase() }),
+                el("span", { class: "tag muted", text: formatDate(r.t || Date.now()) })
+              ]),
+              el("span", { class: "helper", text: `chat: ${String(r.chatId || "").slice(0, 14)}` })
+            ]),
+            el("div", { class: "helper", text: `Reporter: ${String(r.reporter || "").slice(0, 10)}…  |  Reported: ${String(r.reported || "").slice(0, 10)}…` }),
+            el("div", { class: "transcript-box" },
+              r.messages && r.messages.length
+                ? r.messages.map((m) => el("div", { class: `tr-line ${m.from === r.reported ? "reported-user" : "reporter-user"}` }, [
+                    el("div", { class: "tr-meta", text: `${m.from === r.reported ? "REPORTED" : "REPORTER"} · ${formatTime(m.ts)}` }),
+                    el("div", { text: m.text })
+                  ]))
+                : [el("div", { class: "helper", text: t("adminFrozenEmpty") })]
+            ),
+            el("div", { class: "admin-actions" }, [
+              el("button", { type: "button", class: "btn btn-secondary btn-sm", text: t("adminDismiss"), onClick: () => adminDismissReport(r.id) }),
+              el("button", { type: "button", class: "btn btn-secondary btn-sm", text: t("adminWarn"), onClick: () => adminWarnUser(r) }),
+              el("button", { type: "button", class: "btn btn-danger btn-sm", text: t("adminBan1"), onClick: () => adminBanUser(r, 24 * 60 * 60 * 1000) }),
+              el("button", { type: "button", class: "btn btn-danger btn-sm", text: t("adminBan7"), onClick: () => adminBanUser(r, 7 * 24 * 60 * 60 * 1000) }),
+              el("button", { type: "button", class: "btn btn-danger-solid btn-sm", text: t("adminBanPerm"), onClick: () => adminBanUser(r, "permanent") }),
+              el("button", { type: "button", class: "btn btn-ghost btn-sm", text: t("adminDeleteChat"), onClick: () => adminDeleteReportedChat(r) })
+            ])
+          ]))
+        : [el("div", { class: "card-soft", text: t("adminNoReports") })];
+
+      const fbCards = state.adminFeedback.length
+        ? state.adminFeedback.map((f) => el("div", { class: "card-soft", style: "margin-bottom:8px" }, [
+            el("div", { class: "tr-meta", text: `${formatDate(f.t || Date.now())}${f.contact ? ` · Contact: ${f.contact}` : ""}` }),
+            el("div", { style: "white-space:pre-wrap;word-break:break-word", text: f.message })
+          ]))
+        : [el("div", { class: "card-soft", text: t("adminNoFeedback") })];
+
+      return el("div", null, [
+        el("div", { class: "chat-substrip" }, [
+          el("h1", { style: "margin:0;font-size:1.6rem", text: t("adminTitle") }),
+          el("div", { class: "chip-row" }, [
+            el("button", { type: "button", class: "btn btn-secondary btn-sm", text: t("adminRefresh"), onClick: loadAdminDashboard }),
+            el("button", { type: "button", class: "btn btn-danger btn-sm", text: t("adminSignOut"), onClick: async () => { await signOut(auth); state.isAdmin = false; render(); } })
+          ])
+        ]),
+        stats,
+        el("h2", { style: "margin:18px 0 10px", text: t("adminOpenReports") }),
+        ...repCards,
+        el("h2", { style: "margin:24px 0 10px", text: t("feedbackTitle") }),
+        ...fbCards
+      ]);
+    }
+
+    // =========================================================================
+    // 21. ROUTER & STARTUP
+    // =========================================================================
+    function parseHash() {
+      const raw = window.location.hash || "#/";
+      const [pathPart, anchorPart] = raw.split("#").length > 2
+        ? ["#" + raw.split("#")[1], raw.split("#")[2]]
+        : [raw, ""];
+      const allowed = new Set(["#/", "#/chat", "#/help", "#/feedback", "#/updates", "#/terms", "#/privacy", "#/admin"]);
+      return { path: allowed.has(pathPart) ? pathPart : "#/", anchor: anchorPart || "" };
+    }
+
+    function render() {
+      updateHeaderChrome();
+      const main = document.getElementById("app");
+      if (!main) return;
+      const { path, anchor } = parseHash();
+      state.route = path;
+      main.className = path === "#/chat" ? "chat-route" : "";
+      clearEl(main);
+
+      let view;
+      switch (path) {
+        case "#/chat": view = renderChat(); break;
+        case "#/help": view = renderHelp(); break;
+        case "#/feedback": view = renderFeedback(); break;
+        case "#/updates": view = renderUpdates(); break;
+        case "#/terms": view = renderTerms(); break;
+        case "#/privacy": view = renderPrivacy(); break;
+        case "#/admin": view = renderAdmin(); break;
+        default: view = renderLanding();
+      }
+      main.appendChild(view);
+
+      if (anchor) {
+        setTimeout(() => {
+          const target = document.getElementById(anchor);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }, 40);
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // Bind global UI buttons via JS (no inline handlers)
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "bn" : "en";
+      lsSet(STORAGE_KEYS.lang, state.lang);
+      render();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      lsSet(STORAGE_KEYS.theme, state.theme);
+      updateHeaderChrome();
+    });
+
+    document.getElementById("friendsNavBtn").addEventListener("click", openFriendsModal);
+    document.getElementById("savedNavBtn").addEventListener("click", openSavedChatsModal);
+
+    window.addEventListener("hashchange", () => {
+      const { path } = parseHash();
+      if (path === "#/admin") {
+        initFirebase();
+        if (state.isAdmin) loadAdminDashboard();
+      }
+      render();
+    });
+
+    window.addEventListener("online", () => {
+      state.connected = true;
+      updateNetBanner();
+      showToast(t("reconnectedBanner"));
+    });
+
+    window.addEventListener("offline", () => {
+      state.connected = false;
+      updateNetBanner();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeModalEl) {
+        const dismissable = activeModalEl.getAttribute("aria-modal") === "true";
+        if (dismissable && !activeModalEl.querySelector("a[href^='tel:']")) {
+          // Keep crisis & warning modals intentional until button click
+          if (!state.warnings.length) closeModal();
+        }
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      state.recoveryCodeShown = null;
+      if (state.mode === "searching" && state.uid && db) {
+        remove(ref(db, `queue/${state.uid}`)).catch(() => {});
+      }
+    });
+
+    // Startup: auto-purge expired saved chats (>24h), paint immediately, warm up Firebase
+    purgeExpiredSavedChats();
+    updateNetBanner();
+    render();
+    initFirebase();
+    if (parseHash().path === "#/admin" && state.isAdmin) {
+      loadAdminDashboard();
+    }
+  </script>
+</body>
+</html>
+  </script>
+</body>
+</html>
